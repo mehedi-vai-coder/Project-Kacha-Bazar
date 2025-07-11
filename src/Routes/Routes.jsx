@@ -7,14 +7,16 @@ import Contact from "../Pages/Contact";
 import MyProfile from "../Pages/MyProfile";
 import MyShopping from "../Pages/MyShopping";
 import Home from "../Pages/Home";
+import Register from "../Pages/Register";
 
 
 export const router = createBrowserRouter([
     {
         path: "/",
-        element: <HomeLayout></HomeLayout>,
+        Component: HomeLayout,
         children: [
             {
+                index: true,
                 path: '/',
                 element: <Home></Home>
             },
@@ -29,6 +31,10 @@ export const router = createBrowserRouter([
             {
                 path: "/login",
                 element: <Login></Login>
+            },
+            {
+                path: "/register",
+                element: <Register></Register>
             },
             {
                 path: "/about",

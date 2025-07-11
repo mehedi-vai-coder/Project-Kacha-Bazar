@@ -1,13 +1,26 @@
-import React, { useState } from 'react';
+import React, { useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import profile from '../assets/profile_pic.png'
 import dropdown from '../assets/dropdown_icon.svg'
 import logo from '../assets/logo.png'
+import { AuthContext } from '../Context/AuthConext';
+
 const Navbar = () => {
 
+    const { user, logOut } = useContext(AuthContext)
+
+    const handleLogout = async () => {
+        try {
+            await logOut();
+            alert('You logged out successfully');
+        } catch (error) {
+            console.error('Logout Error:', error);
+        }
+    };
+
     const navigate = useNavigate();
-    const [showMenu, setMenu] = useState(false);
-    const [token, setToken] = useState(true);
+    // const [showMenu, setMenu] = useState(false);
+    // const [token, setToken] = useState(true);
 
     const Links =
         <>
@@ -16,6 +29,7 @@ const Navbar = () => {
             <li><NavLink to='/about'>About</NavLink></li>
             <li><NavLink to='/contact'>Contact</NavLink></li>
         </>
+
     return (
         <div className="navbar bg-base-100 shadow-sm">
             <div className="navbar-start">
@@ -42,7 +56,7 @@ const Navbar = () => {
             </div>
             <div className="navbar-end">
                 {
-                    token ?
+                    user ?
                         <div className='flex items-center gap-2 cursor-pointer group relative'>
                             <img className='w-8 rounded-full' src={profile} alt="" />
                             <img className='w-2.5' src={dropdown} alt="" />
@@ -50,11 +64,11 @@ const Navbar = () => {
                                 <div className='min-w-48 bg-stone-100 rounded flex flex-col gap-4 p-4'>
                                     <p onClick={() => navigate('my-profile')} className='hover:text-black cursor-pointer'>My Profile</p>
                                     <p onClick={() => navigate('my-shopping')} className='hover:text-black cursor-pointer'>My Shopping</p>
-                                    <p onClick={() => setToken(false)} className='hover:text-black cursor-pointer'>Logout</p>
+                                    <button onClick={handleLogout} className='btn btn-neutral hover:text-white cursor-pointer'>Logout</button>
                                 </div>
                             </div>
                         </div>
-                        : <button onClick={() => navigate('/login')} className="btn btn-primary rounded-full lg:rounded-full ">Create Account</button>
+                        : <button onClick={() => navigate('/register')} className="btn btn-primary rounded-full lg:rounded-full ">Create Account</button>
 
                 }
 
