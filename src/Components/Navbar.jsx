@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import profile from '../assets/profile_pic.png'
 import dropdown from '../assets/dropdown_icon.svg'
-
+import logo from '../assets/logo.png'
 const Navbar = () => {
 
     const navigate = useNavigate();
@@ -29,7 +29,10 @@ const Navbar = () => {
                         {Links}
                     </ul>
                 </div>
-                <a className="btn btn-ghost text-xl">daisyUI</a>
+                <div className='flex items-center gap-2'>
+                    <img className='w-8' src={logo} alt="" />
+                    <a className="text-xl font-bold">Local Market</a>
+                </div>
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
