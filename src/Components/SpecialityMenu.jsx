@@ -1,5 +1,5 @@
 import React from 'react';
-import { specialityMenuData } from '../assets/assets'
+import { specialityMenuData } from '../assets/assets2'
 import { Link } from 'react-router-dom';
 
 const SpecialityMenu = () => {

@@ -1,83 +1,93 @@
 import React, { useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import profile from '../assets/profile_pic.png'
-import dropdown from '../assets/dropdown_icon.svg'
 import logo from '../assets/logo.png'
+import { assets } from '../assets/assets'
 import { AuthContext } from '../Context/AuthConext';
-
 const Navbar = () => {
+    const [open, setOpen] = React.useState(false)
+    const { user, setUser, logOut, setShowUserLogin } = useContext(AuthContext);
+    const navigate = useNavigate()
 
-    const { user, logOut } = useContext(AuthContext)
+    const logout = async () => {
+        setUser(null);
+        logOut();
 
-    const handleLogout = async () => {
-        try {
-            await logOut();
-            alert('You logged out successfully');
-        } catch (error) {
-            console.error('Logout Error:', error);
-        }
-    };
 
-    const navigate = useNavigate();
-    // const [showMenu, setMenu] = useState(false);
-    // const [token, setToken] = useState(true);
-
-    const Links =
-        <>
-            <li><NavLink to='/'>Home</NavLink></li>
-            <li><NavLink to='/products'>All Products</NavLink></li>
-            <li><NavLink to='/about'>About</NavLink></li>
-            <li><NavLink to='/contact'>Contact</NavLink></li>
-            <li><NavLink to='/dashboard'>Dashboard</NavLink></li>
-        </>
-
+    }
     return (
-        <div className="navbar bg-base-100 shadow-sm">
-            <div className="navbar-start">
-                <div className="dropdown">
-                    <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
-                    </div>
-                    <ul
-                        tabIndex={0}
-                        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                        {Links}
-                        <p onClick={() => navigate('my-profile')} className='hover:text-black cursor-pointer'>My Profile</p>
-                        <p onClick={() => navigate('my-shopping')} className='hover:text-black cursor-pointer'>My Shopping</p>
-                        <button onClick={handleLogout} className='btn btn-neutral hover:text-white cursor-pointer'>Logout</button>
-                    </ul>
-                </div>
-                <div className='flex items-center gap-2'>
-                    <img className='w-8' src={logo} alt="" />
-                    <a className="text-xl font-bold">Local Market</a>
-                </div>
-            </div>
-            <div className="navbar-center hidden lg:flex">
-                <ul className="menu menu-horizontal px-1">
-                    {Links}
+        <nav className="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative transition-all">
 
-                </ul>
-            </div>
-            <div className="navbar-end">
-                {
-                    user ?
-                        <div className='flex items-center gap-2 cursor-pointer group relative'>
-                            <img className='w-8 rounded-full' src={profile} alt="" />
-                            <img className='w-2.5' src={dropdown} alt="" />
-                            <div className='absolute top-0 right-0 pt-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block'>
-                                <div className='min-w-48 bg-stone-100 rounded flex flex-col gap-4 p-4'>
-                                    <p onClick={() => navigate('my-profile')} className='hover:text-black cursor-pointer'>My Profile</p>
-                                    <p onClick={() => navigate('my-shopping')} className='hover:text-black cursor-pointer'>My Shopping</p>
-                                    <button onClick={handleLogout} className='btn btn-neutral hover:text-white cursor-pointer'>Logout</button>
-                                </div>
-                            </div>
+            <NavLink to='/' onClick={() => setOpen(false)}>
+                <img className='h-9' src={logo} alt="" />
+            </NavLink>
+
+            {/* Desktop Menu */}
+            <div className="hidden sm:flex items-center gap-8">
+                <NavLink to='/'>Home</NavLink>
+                <NavLink to='/products'>All Products</NavLink>
+                <NavLink to='/contact'>Contact</NavLink>
+                <NavLink to='/about'>About</NavLink>
+
+                <div className="hidden lg:flex items-center text-sm gap-2 border border-gray-300 px-3 rounded-full">
+                    <input className="py-1.5 w-full bg-transparent outline-none placeholder-gray-500" type="text" placeholder="Search products" />
+                    <img src={assets.search_icon} alt="search" className='w-4 h-4' />
+                </div>
+
+                <div onClick={() => navigate("/cart")} className="relative cursor-pointer">
+                    <img src={assets.nav_cart_icon} alt="cart" className='w-6 opacity-80' />
+                    <button className="absolute -top-2 -right-3 text-xs text-white bg-primary w-[18px] h-[18px] rounded-full">3</button>
+                </div>
+
+                {!user ? (<button onClick={() => navigate('/login')} className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition text-white rounded-full">
+                    Login
+                </button>)
+                    :
+                    (
+                        <div className='relative group'>
+                            <img src={assets.profile_icon} className='w-10' alt="" />
+                            <ul className='hidden absolute group-hover:block top-10 right-0 shadow border border-gray-200 py-2.5 w-30 rounded-md text-sm z-40'>
+                                <li className='p-1.5 pl-3 hover:bg-primary/10 cursor-pointer'>My Orders</li>
+                                <li onClick={logOut} className=' p-1.5 pl-3 hover:bg-primary/10 cursor-pointer'>Logout</li>
+                            </ul>
                         </div>
-                        : <button onClick={() => navigate('/register')} className="btn btn-primary rounded-full lg:rounded-full ">Create Account</button>
-
+                    )
                 }
-
             </div>
-        </div>
+
+            <button onClick={() => open ? setOpen(false) : setOpen(true)} aria-label="Menu" className="sm:hidden">
+                {/* Menu Icon SVG */}
+                <img src={assets.menu_icon} alt="Menu" className='' />
+            </button>
+
+            {/* Mobile Menu */}
+            {open &&
+                (<div className={`${open ? 'flex' : 'hidden'} absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex-col items-start gap-2 px-5 text-sm md:hidden`}>
+                    <NavLink onClick={() => setOpen(false)} to='/' className="block">Home</NavLink>
+                    <NavLink onClick={() => setOpen(false)} to='/products' className="block">All Products</NavLink>
+                    {user &&
+                        <NavLink onClick={() => setOpen(false)} to='/about' className="block">My Orders</NavLink>}
+
+                    <NavLink onClick={() => setOpen(false)} to='/contact' className="block">Contact</NavLink>
+
+                    {
+                        !user ? (
+                            <button onClick={() => {
+                                setOpen(false);
+                                setShowUserLogin(true);
+
+                            }} className="cursor-pointer px-6 py-2 mt-2 bg-primary hover:bg-primary-dull transition text-white rounded-full text-sm">
+                                Login
+                            </button>
+                        ) : (
+                            <button onClick={logout} className="cursor-pointer px-6 py-2 mt-2 bg-primary hover:bg-primary-dull transition text-white rounded-full text-sm">
+                                Logout
+                            </button>
+                        )
+                    }
+
+                </div>)}
+
+        </nav>
     );
 };
 

@@ -6,7 +6,7 @@ import Footer from '../Components/Footer';
 
 const HomeLayout = () => {
     return (
-        <div className='mx-4 sm:mx-[10%]'>
+        <div className='max-w-7xl mx-auto'>
             <Navbar></Navbar>
             <Outlet></Outlet>
             {/* <Footer></Footer> */}

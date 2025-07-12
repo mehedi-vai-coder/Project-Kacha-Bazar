@@ -3,11 +3,15 @@ import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, si
 import app from "../firebase/firebase.config";
 import { AuthContext } from "./AuthConext";
 
+
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
+
+    const [user, setUser] = useState(true);
+    const [isVendor, setIsVerdor] = useState(false)
+    const [showUserLogin, setShowUserLogin] = useState(false);
     const [loading, setLoading] = useState(true);
 
     // Register
@@ -45,12 +49,7 @@ const AuthProvider = ({ children }) => {
     }, []);
 
     const authInfo = {
-        user,
-        loading,
-        createUser,
-        signIn,
-        googleLogin,
-        logOut,
+        user, loading, createUser, signIn, googleLogin, logOut, showUserLogin, setShowUserLogin, isVendor, setIsVerdor
     };
 
     return (
