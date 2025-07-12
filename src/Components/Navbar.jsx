@@ -41,6 +41,9 @@ const Navbar = () => {
                         tabIndex={0}
                         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                         {Links}
+                        <p onClick={() => navigate('my-profile')} className='hover:text-black cursor-pointer'>My Profile</p>
+                        <p onClick={() => navigate('my-shopping')} className='hover:text-black cursor-pointer'>My Shopping</p>
+                        <button onClick={handleLogout} className='btn btn-neutral hover:text-white cursor-pointer'>Logout</button>
                     </ul>
                 </div>
                 <div className='flex items-center gap-2'>
