@@ -17,8 +17,8 @@ const HomeLayout = () => {
             <div className={`${isVendorPath ? "" : "px-6 md:px-16 lg:px-24 xl:px-32"}`}>
                 <Outlet></Outlet>
             </div>
-            {/* <Footer></Footer> */}
-        </div>
+            {!isVendorPath && < Footer />}
+        </div >
     );
 };
 
