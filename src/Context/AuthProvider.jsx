@@ -2,18 +2,64 @@ import { useEffect, useState } from "react";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, } from "firebase/auth";
 import app from "../firebase/firebase.config";
 import { AuthContext } from "./AuthConext";
+import { dummyProducts } from "../assets/assets";
+import toast from "react-hot-toast";
 
 
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
-
+    const currency = import.meta.VITE_CURRENCY;
     const [user, setUser] = useState(true);
     const [isVendor, setIsVerdor] = useState(false)
     const [showUserLogin, setShowUserLogin] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [products, setProducts] = useState([]);
+    const [cartItems, setCartItems] = useState({});
 
+    // fetch all products
+    const fetchProducts = async () => {
+        setProducts(dummyProducts)
+    }
+
+    // Add products to cart 
+    const addToCart = (itemId) => {
+        let cartData = structuredClone(cartItems);
+        if (cartData[itemId]) {
+            cartData[itemId] += 1;
+        } else {
+            cartData[itemId] = 1;
+        }
+        setCartItems(cartData);
+        toast.success("Added to Cart");
+    }
+    // Update Cart item quantity
+    const updateCartItem = (itemId, quantity) => {
+        let cartData = structuredClone(cartItems);
+        cartData[itemId] = quantity;
+        setCartItems(cartData);
+        toast.success("Cart Updated")
+    }
+    // Remove Product form cart 
+    const removeFromCart = (itemId) => {
+        let cartData = structuredClone(cartItems);
+        if (cartData[itemId]) {
+            cartData[itemId] -= 1;
+            if (cartData[itemId] === 0) {
+                delete cartData[itemId];
+            }
+        }
+        toast.success("Remove from cart")
+        setCartItems(cartData);
+    }
+
+
+
+
+    useEffect(() => {
+        fetchProducts()
+    }, [])
     // Register
     const createUser = (email, password) => {
         setLoading(true);
@@ -49,7 +95,7 @@ const AuthProvider = ({ children }) => {
     }, []);
 
     const authInfo = {
-        user, loading, createUser, signIn, googleLogin, logOut, showUserLogin, setShowUserLogin, isVendor, setIsVerdor
+        user, loading, createUser, signIn, googleLogin, logOut, showUserLogin, setShowUserLogin, isVendor, setIsVerdor, products, currency, addToCart, updateCartItem, removeFromCart, cartItems
     };
 
     return (

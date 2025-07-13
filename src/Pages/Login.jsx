@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { AuthContext } from "../Context/AuthConext";
 
@@ -44,7 +44,7 @@ const Login = () => {
                 {error && <p className="text-red-600 text-sm text-center">{error}</p>}
                 <button className="btn bg-orange-500 hover:bg-orange-600 text-white w-full">Login</button>
                 <p className="text-center text-sm">
-                    Don’t have an account? <a href="/register" className="text-blue-600 font-semibold">Register here</a>
+                    Don’t have an account? <Link to="/register" className="text-blue-600 font-semibold">Register here</Link>
                 </p>
             </form>
         </div>
