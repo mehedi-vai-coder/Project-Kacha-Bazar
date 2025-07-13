@@ -1,13 +1,12 @@
 import React from 'react';
-import Hero from '../Components/Hero';
 import MainBanner from '../Components/MainBanner';
+import Categories from '../Components/Categories';
 
 const Home = () => {
     return (
         <div className='mt-10'>
             <MainBanner></MainBanner>
-            {/* <Hero></Hero> */}
-            {/* <SpecialityMenu></SpecialityMenu> */}
+            <Categories></Categories>
         </div>
     );
 };
