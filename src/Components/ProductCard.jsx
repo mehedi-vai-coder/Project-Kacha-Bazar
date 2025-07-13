@@ -1,12 +1,12 @@
 import React, { useContext } from "react";
 import { assets } from "../assets/assets";
 import { AuthContext } from "../Context/AuthConext";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ product }) => {
 
     const { currency, addToCart, updateCartItem, removeFromCart, cartItems } = useContext(AuthContext);
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
 
     return product && (
         <div className="border border-gray-500/20 rounded-md md:px-4 px-3 py-2 bg-white min-w-56 max-w-56 w-full">
@@ -25,7 +25,7 @@ const ProductCard = ({ product }) => {
                 </div>
                 <div className="flex items-end justify-between mt-3">
                     <p className="md:text-xl text-base font-medium text-primary">
-                        {currency}${product.offerPrice}{" "} <span className="text-gray-500/60 md:text-sm text-xs line-through">{currency}${product.price}</span>
+                        {currency}৳{product.offerPrice}{" "} <span className="text-gray-500/60 md:text-sm text-xs line-through">{currency}৳{product.price}</span>
                     </p>
                     <div onClick={(e) => { e.stopPropagation(); }} className="text-primary">
                         {!cartItems[product._id] ? (

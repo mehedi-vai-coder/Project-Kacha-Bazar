@@ -180,24 +180,25 @@ export const footerLinks = [
 export const features = [
   {
     icon: delivery_truck_icon,
-    title: "Fastest Delivery",
-    description: "Groceries delivered in under 30 minutes.",
+    title: "30 মিনিটে পণ্য পৌঁছে যাবে!",
+    description: "দ্রুত ডেলিভারির নিশ্চয়তা, আপনার সময় বাঁচান।",
   },
   {
     icon: leaf_icon,
-    title: "Freshness Guaranteed",
-    description: "Fresh produce straight from the source.",
+    title: "টাটকা পণ্যের নিশ্চয়তা",
+    description: "সরাসরি হাট-বাজার থেকে সংগ্রহ করা টাটকা পণ্য।",
   },
   {
     icon: coin_icon,
-    title: "Affordable Prices",
-    description: "Quality groceries at unbeatable prices.",
+    title: "সাশ্রয়ী বাজারদর",
+    description: "সেরা দামে সেরা মানের পণ্য – কোন ঝামেলা নেই।",
   },
   {
     icon: trust_icon,
-    title: "Trusted by Thousands",
-    description: "Loved by 10,000+ happy customers.",
+    title: "হাজারো ব্যবহারকারীর ভরসা",
+    description: "১০,০০০+ সন্তুষ্ট ক্রেতার বিশ্বাস নিয়ে এগিয়ে চলছি।",
   },
+
 ];
 
 export const dummyProducts = [
