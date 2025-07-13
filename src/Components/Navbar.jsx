@@ -11,7 +11,7 @@ const Navbar = () => {
     const logout = async () => {
         setUser(null);
         logOut();
-
+        navigate('/')
 
     }
     return (

@@ -1,14 +1,20 @@
 import React from 'react';
 import Home from '../Pages/Home';
 import Navbar from '../Components/Navbar';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Footer from '../Components/Footer';
 
 const HomeLayout = () => {
+
+    const isVendorPath = useLocation().pathname.includes("vendor");
+
     return (
-        <div className='max-w-7xl mx-auto'>
-            <Navbar></Navbar>
-            <Outlet></Outlet>
+        <div className=''>
+            {isVendorPath ? null : <Navbar></Navbar>}
+
+            <div className={`${isVendorPath ? "" : "px-6 md:px-16 lg:px-24 xl:px-32"}`}>
+                <Outlet></Outlet>
+            </div>
             {/* <Footer></Footer> */}
         </div>
     );
