@@ -14,6 +14,7 @@ import MyOrders from "../Dashboard/MyOrders";
 import AllProducts from "../Pages/AllProducts";
 import ProductCategory from "../Pages/ProductCategory";
 import ProductDetails from "../Pages/ProductDetails";
+import Cart from "../Pages/Cart";
 
 
 export const router = createBrowserRouter([
@@ -37,6 +38,10 @@ export const router = createBrowserRouter([
             {
                 path: "/products/:category/:id",
                 element: <ProductDetails></ProductDetails>
+            },
+            {
+                path: "/cart",
+                element: <Cart></Cart>
             },
             {
                 path: "/login",
