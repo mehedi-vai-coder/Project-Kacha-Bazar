@@ -3,7 +3,7 @@ import { AuthContext } from '../Context/AuthConext';
 import ProductCard from '../Components/ProductCard';
 
 const AllProducts = () => {
-    const { products, searchQuery, setSearchQuery } = useContext(AuthContext);
+    const { products, searchQuery } = useContext(AuthContext);
     const [filterProducts, setFilterProducts] = useState([]);
 
     useEffect(() => {

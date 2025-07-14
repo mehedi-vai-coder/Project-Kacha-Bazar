@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png'
 import { assets } from '../assets/assets'
@@ -6,8 +6,14 @@ import { AuthContext } from '../Context/AuthConext';
 
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
-    const { user, setUser, logOut, setShowUserLogin } = useContext(AuthContext);
+    const { user, setUser, logOut, setShowUserLogin, setSearchQuery, searchQuery } = useContext(AuthContext);
     const navigate = useNavigate()
+
+    useEffect(() => {
+        if (searchQuery.length > 0) {
+            navigate('/products')
+        }
+    }, [searchQuery, navigate])
 
     const logout = async () => {
         setUser(null);
@@ -30,7 +36,7 @@ const Navbar = () => {
                 <NavLink to='/about'>About</NavLink>
 
                 <div className="hidden lg:flex items-center text-sm gap-2 border border-gray-300 px-3 rounded-full">
-                    <input className="py-1.5 w-full bg-transparent outline-none placeholder-gray-500" type="text" placeholder="Search products" />
+                    <input onChange={(e) => setSearchQuery(e.target.value)} className="py-1.5 w-full bg-transparent outline-none placeholder-gray-500" type="text" placeholder="Search products" />
                     <img src={assets.search_icon} alt="search" className='w-4 h-4' />
                 </div>
 

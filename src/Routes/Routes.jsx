@@ -13,6 +13,7 @@ import PriceTrends from "../Dashboard/PriceTrends";
 import Watchlist from "../Dashboard/Watchlist";
 import MyOrders from "../Dashboard/MyOrders";
 import AllProducts from "../Pages/AllProducts";
+import ProductCategory from "../Pages/ProductCategory";
 
 
 export const router = createBrowserRouter([
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
             {
                 path: "/products",
                 element: <AllProducts></AllProducts>
+            },
+            {
+                path: "/products/:category",
+                element: <ProductCategory></ProductCategory>
             },
             {
                 path: "/products/:details",
