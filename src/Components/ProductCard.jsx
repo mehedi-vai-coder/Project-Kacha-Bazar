@@ -5,7 +5,7 @@ import { AuthContext } from "../Context/AuthConext";
 
 const ProductCard = ({ product }) => {
 
-    const { currency, addToCart, updateCartItem, removeFromCart, cartItems } = useContext(AuthContext);
+    const { currency, addToCart, removeFromCart, cartItems } = useContext(AuthContext);
     // const navigate = useNavigate();
 
     return product && (

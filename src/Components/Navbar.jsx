@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png'
 import { assets } from '../assets/assets'
 import { AuthContext } from '../Context/AuthConext';
+
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
     const { user, setUser, logOut, setShowUserLogin } = useContext(AuthContext);
@@ -38,7 +39,7 @@ const Navbar = () => {
                     <button className="absolute -top-2 -right-3 text-xs text-white bg-primary w-[18px] h-[18px] rounded-full">3</button>
                 </div>
 
-                {!user ? (<button onClick={() => navigate('/login')} className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition text-white rounded-full">
+                {!user ? (<button onClick={() => setShowUserLogin(true)} className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition text-white rounded-full">
                     Login
                 </button>)
                     :

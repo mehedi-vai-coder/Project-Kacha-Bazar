@@ -12,6 +12,7 @@ import DashboardLayout from "../Dashboard/DashboardLayout";
 import PriceTrends from "../Dashboard/PriceTrends";
 import Watchlist from "../Dashboard/Watchlist";
 import MyOrders from "../Dashboard/MyOrders";
+import AllProducts from "../Pages/AllProducts";
 
 
 export const router = createBrowserRouter([
@@ -26,7 +27,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/products",
-                element: <Products></Products>
+                element: <AllProducts></AllProducts>
             },
             {
                 path: "/products/:details",

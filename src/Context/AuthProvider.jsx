@@ -17,6 +17,7 @@ const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
     const [products, setProducts] = useState([]);
     const [cartItems, setCartItems] = useState({});
+    const [searchQuery, setSearchQuery] = useState({});
 
     // fetch all products
     const fetchProducts = async () => {
@@ -60,6 +61,8 @@ const AuthProvider = ({ children }) => {
     useEffect(() => {
         fetchProducts()
     }, [])
+
+
     // Register
     const createUser = (email, password) => {
         setLoading(true);
@@ -95,7 +98,7 @@ const AuthProvider = ({ children }) => {
     }, []);
 
     const authInfo = {
-        user, loading, createUser, signIn, googleLogin, logOut, showUserLogin, setShowUserLogin, isVendor, setIsVerdor, products, currency, addToCart, updateCartItem, removeFromCart, cartItems
+        user, loading, createUser, signIn, googleLogin, logOut, showUserLogin, setShowUserLogin, isVendor, setIsVerdor, products, currency, addToCart, updateCartItem, removeFromCart, cartItems, setSearchQuery, searchQuery,
     };
 
     return (
