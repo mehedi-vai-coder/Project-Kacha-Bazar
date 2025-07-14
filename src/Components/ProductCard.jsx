@@ -1,15 +1,19 @@
 import React, { useContext } from "react";
 import { assets } from "../assets/assets";
 import { AuthContext } from "../Context/AuthConext";
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ product }) => {
 
     const { currency, addToCart, removeFromCart, cartItems } = useContext(AuthContext);
-    // const navigate = useNavigate();
+    const navigate = useNavigate();
 
     return product && (
-        <div className="border border-gray-500/20 rounded-md md:px-4 px-3 py-2 bg-white min-w-56 max-w-56 w-full">
+        <div onClick={() => {
+            navigate(`/products/${product.category.toLowerCase()}/${product._id}`);
+            scrollTo(0, 0)
+        }
+        } className="border border-gray-500/20 rounded-md md:px-4 px-3 py-2 bg-white min-w-56 max-w-56 w-full" >
             <div className="group cursor-pointer flex items-center justify-center px-2">
                 <img className="group-hover:scale-105 transition max-w-26 md:max-w-36" src={product.image[0]} alt={product.name} />
             </div>
