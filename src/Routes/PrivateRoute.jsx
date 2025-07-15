@@ -1,14 +1,19 @@
-import { useContext } from 'react';
-import { Navigate } from 'react-router-dom';
-import { AuthContext } from '../Context/AuthConext';
+import { Navigate, useLocation } from 'react-router-dom';
+import useAuth from '../Hooks/useAuth';
 
 
 const PrivateRoute = ({ children }) => {
-    const { user, loading } = useContext(AuthContext);
+    const { user, loading } = useAuth()
+    const location = useLocation();
 
+    if (loading) {
+        return <span className="loading loading-dots loading-xl"></span>;
+    }
 
-    if (loading) return <div className="text-center p-10">Loading...</div>;
-    return user ? children : <Navigate to="/login" />;
+    if (!user) {
+        return <Navigate location={{ from: location.pathname }} to="/login" ></Navigate>
+    }
+    return children;
 };
 
 export default PrivateRoute;

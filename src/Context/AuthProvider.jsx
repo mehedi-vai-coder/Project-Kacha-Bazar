@@ -10,10 +10,9 @@ const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
-    const currency = import.meta.VITE_CURRENCY;
-    const [user, setUser] = useState(true);
+
+    const [user, setUser] = useState(null);
     const [isVendor, setIsVerdor] = useState(false)
-    const [showUserLogin, setShowUserLogin] = useState(false);
     const [loading, setLoading] = useState(true);
     const [products, setProducts] = useState([]);
     const [cartItems, setCartItems] = useState({});
@@ -77,7 +76,6 @@ const AuthProvider = ({ children }) => {
     }
 
 
-
     useEffect(() => {
         fetchProducts()
     }, [])
@@ -109,8 +107,8 @@ const AuthProvider = ({ children }) => {
 
     // On Auth State Change
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (loggedUser) => {
-            setUser(loggedUser);
+        const unsubscribe = onAuthStateChanged(auth, CurrentUser => {
+            setUser(CurrentUser);
             setLoading(false);
         });
 
@@ -118,7 +116,7 @@ const AuthProvider = ({ children }) => {
     }, []);
 
     const authInfo = {
-        user, loading, createUser, signIn, googleLogin, logOut, showUserLogin, setShowUserLogin, isVendor, setIsVerdor, products, currency, addToCart, updateCartItem, removeFromCart, cartItems, setSearchQuery, searchQuery, getCartCount, getCartAmount,
+        user, loading, createUser, signIn, googleLogin, logOut, isVendor, setIsVerdor, products, addToCart, updateCartItem, removeFromCart, cartItems, setSearchQuery, searchQuery, getCartCount, getCartAmount,
     };
 
     return (

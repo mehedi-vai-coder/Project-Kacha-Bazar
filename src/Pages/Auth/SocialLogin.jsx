@@ -13,7 +13,7 @@ const SocialLogin = () => {
     const handleGoogleSingIn = () => {
         signInWithGoogle()
             .then(async (result) => {
-                // const user = result.user;
+                const user = result.user;
                 // const userInfo = {
                 //     email: user.email,
                 //     name: user.displayName,

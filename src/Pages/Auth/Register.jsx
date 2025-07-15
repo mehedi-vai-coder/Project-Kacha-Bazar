@@ -48,7 +48,7 @@ const Register = () => {
     return (
         <div className="flex justify-center items-center min-h-screen bg-gray-50 px-4">
             <div className="w-full max-w-md bg-white shadow-xl rounded-lg p-6">
-                <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">Create an Account</h2>
+                <h2 className="text-3xl font-bold text-center mb-6 text-blue-500">Create an Account</h2>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                     {/* Profile Image Upload */}
@@ -101,7 +101,7 @@ const Register = () => {
                     </div>
 
                     {/* Submit Button */}
-                    <button type="submit" className="btn btn-neutral w-full mt-4" disabled={loading}>
+                    <button type="submit" className="btn btn-primary w-full mt-4" disabled={loading}>
                         {loading ? 'Creating Account...' : 'Register'}
                     </button>
 

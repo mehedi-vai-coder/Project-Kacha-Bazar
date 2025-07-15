@@ -11,10 +11,9 @@ import ProductDetails from "../Pages/ProductDetails";
 import Cart from "../Pages/Cart";
 import AddAddress from "../Pages/AddAddress";
 import MyOrders from "../Pages/MyOrders";
-import VendorLogin from "../Pages/Vendor/VendorLogin";
-import VendorLayout from "../Components/Vendor/VendorLayout";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
+import PrivateRoute from "./PrivateRoute";
 
 
 
@@ -35,15 +34,21 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/products/:category",
-                element: <ProductCategory></ProductCategory>
+                element: <PrivateRoute>
+                    <ProductCategory></ProductCategory>
+                </PrivateRoute>
             },
             {
                 path: "/products/:category/:id",
-                element: <ProductDetails></ProductDetails>
+                element: <PrivateRoute>
+                    <ProductDetails></ProductDetails>
+                </PrivateRoute>
             },
             {
                 path: "/cart",
-                element: <Cart></Cart>
+                element: <PrivateRoute>
+                    <Cart></Cart>
+                </PrivateRoute>
             },
             {
                 path: "/add-address",
@@ -51,7 +56,9 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/my-orders",
-                element: <MyOrders></MyOrders>
+                element: <PrivateRoute>
+                    <MyOrders></MyOrders>
+                </PrivateRoute>
             },
             {
                 path: "/login",
@@ -79,13 +86,6 @@ export const router = createBrowserRouter([
             },
         ]
     },
-    {
-        path: "/vendor",
-        element: <VendorLogin></VendorLogin>
-    },
-    {
-        path: "/Dashboard",
-        element: <VendorLayout></VendorLayout>
-    }
+
 
 ]);

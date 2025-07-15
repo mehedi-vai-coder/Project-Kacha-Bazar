@@ -30,7 +30,7 @@ const Login = () => {
     return (
         <div className="flex justify-center items-center min-h-screen bg-gray-50 px-4">
             <div className="w-full max-w-md bg-white shadow-xl rounded-lg p-6">
-                <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">Login to Your Account</h2>
+                <h2 className="text-3xl font-bold text-center mb-6 text-blue-500">Login to Your Account</h2>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 
@@ -74,7 +74,7 @@ const Login = () => {
                     </div>
 
                     {/* Submit */}
-                    <button type="submit" className="btn btn-neutral w-full mt-2">Login</button>
+                    <button type="submit" className="btn btn-primary w-full mt-2">Login</button>
 
                     {/* Register Link */}
                     <p className="text-center text-sm mt-4">

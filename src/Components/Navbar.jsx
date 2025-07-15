@@ -1,12 +1,13 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png'
 import { assets } from '../assets/assets'
-import { AuthContext } from '../Context/AuthConext';
+import useAuth from '../Hooks/useAuth';
 
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
-    const { user, setUser, logOut, setSearchQuery, searchQuery, getCartCount } = useContext(AuthContext);
+    const { user, setUser, logOut, setSearchQuery, searchQuery, getCartCount } = useAuth();
+    console.log(user)
     const navigate = useNavigate()
 
     useEffect(() => {
