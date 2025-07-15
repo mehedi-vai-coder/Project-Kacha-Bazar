@@ -1,7 +1,8 @@
-import React, { useContext, useEffect, useState } from "react"
+import React, { useCallback, useContext, useEffect, useState } from "react"
 import { AuthContext } from "../Context/AuthConext"
 import { useNavigate } from "react-router-dom"
 import { assets, dummyAddress } from "../assets/assets";
+
 
 const Cart = () => {
     const navigate = useNavigate();
@@ -12,15 +13,18 @@ const Cart = () => {
     const [selectedAdress, setSelectedAdress] = useState(dummyAddress[0])
     const [paymentOption, setPaymentOption] = useState("COD")
 
-    const getCart = () => {
+    const getCart = useCallback(() => {
         let tempArray = []
         for (const key in cartItems) {
             const product = products.find((item) => item._id === key);
-            product.quantity = cartItems[key]
-            tempArray.push(product);
+            if (product) {
+                product.quantity = cartItems[key];
+                tempArray.push(product);
+            }
         }
         setCartArray(tempArray);
-    }
+    }, [cartItems, products]);
+
     // place order
     const placeOrder = async () => {
 
@@ -29,9 +33,10 @@ const Cart = () => {
 
     useEffect(() => {
         if (products.length > 0 && cartItems) {
-            getCart()
+            getCart();
         }
-    }, [products, cartItems])
+    }, [products, cartItems, getCart]);
+
 
 
 

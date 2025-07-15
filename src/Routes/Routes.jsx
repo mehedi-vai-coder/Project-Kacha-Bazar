@@ -7,15 +7,12 @@ import MyProfile from "../Pages/MyProfile";
 import MyShopping from "../Pages/MyShopping";
 import Home from "../Pages/Home";
 import Register from "../Pages/Register";
-import DashboardLayout from "../Dashboard/DashboardLayout";
-import PriceTrends from "../Dashboard/PriceTrends";
-import Watchlist from "../Dashboard/Watchlist";
-import MyOrders from "../Dashboard/MyOrders";
 import AllProducts from "../Pages/AllProducts";
 import ProductCategory from "../Pages/ProductCategory";
 import ProductDetails from "../Pages/ProductDetails";
 import Cart from "../Pages/Cart";
 import AddAddress from "../Pages/AddAddress";
+import MyOrders from "../Pages/MyOrders";
 
 
 export const router = createBrowserRouter([
@@ -49,6 +46,10 @@ export const router = createBrowserRouter([
                 element: <AddAddress></AddAddress>
             },
             {
+                path: "/my-orders",
+                element: <MyOrders></MyOrders>
+            },
+            {
                 path: "/login",
                 element: <Login></Login>
             },
@@ -74,22 +75,5 @@ export const router = createBrowserRouter([
             },
         ]
     },
-    {
-        path: '/dashboard',
-        element: <DashboardLayout></DashboardLayout>,
-        children: [
-            {
-                path: 'price-trends',
-                element: <PriceTrends></PriceTrends>
-            },
-            {
-                path: 'watchlist',
-                element: <Watchlist></Watchlist>
-            },
-            {
-                path: 'orders',
-                element: <MyOrders></MyOrders>
-            }
-        ]
-    }
+
 ]);
