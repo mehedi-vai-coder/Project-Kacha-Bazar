@@ -23,6 +23,7 @@ const AuthProvider = ({ children }) => {
         setProducts(dummyProducts)
     }
 
+
     // Add products to cart 
     const addToCart = (itemId) => {
         let cartData = structuredClone(cartItems);

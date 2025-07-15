@@ -4,7 +4,7 @@ import useAuth from "../../Hooks/useAuth";
 
 const MyOrderList = () => {
     const navigate = useNavigate();
-    const { products, getCartCount, cartItems } = useAuth();
+    const { products } = useAuth();
     console.log()
     return (
         <div className="overflow-x-auto mt-10">

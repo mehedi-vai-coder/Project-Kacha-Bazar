@@ -14,7 +14,7 @@ import MyOrders from "../Pages/MyOrders";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
 import PrivateRoute from "./PrivateRoute";
-import UserDashboard from "../Dashboard/User/UserDashboard";
+import UserDashboard from "../Dashboard/User/UserLayout";
 import PriceTrends from "../Dashboard/User/priceTrends";
 import MyOrderList from "../Dashboard/User/MyOrderList";
 import ManageWatchlist from "../Dashboard/User/ManageWatchlist";
@@ -23,7 +23,7 @@ import AddProduct from "../Dashboard/Vendor/AddProduct";
 import MyProducts from "../Dashboard/Vendor/MyProducts";
 import AddAdvertisement from "../Dashboard/Vendor/AddAdvertisement";
 import MyAdvertisements from "../Dashboard/Vendor/MyAdvertisements";
-
+import Products from "../Pages/Products"
 
 
 export const router = createBrowserRouter([
@@ -38,7 +38,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/products",
-                element: <AllProducts></AllProducts>
+                element: <Products></Products>
             },
             {
                 path: "/products/:category",

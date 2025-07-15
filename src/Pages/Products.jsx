@@ -1,102 +1,111 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
-import DatePicker from "react-datepicker";
-import "react-datepicker/dist/react-datepicker.css";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import useAuth from "../Hooks/useAuth";
+import useAxiosSecure from "../Hooks/UseAxiosSecure";
 
 const AllProducts = () => {
+    const { user } = useAuth();
+    const navigate = useNavigate();
+    const axiosSecure = useAxiosSecure();
+
     const [products, setProducts] = useState([]);
-    const [selectedDate, setSelectedDate] = useState(null);
-    const [sortOrder, setSortOrder] = useState("asc");
-
-    const fetchProducts = async () => {
-        const queryParams = {
-            sort: sortOrder,
-        };
-
-        if (selectedDate) {
-            const dateStr = selectedDate.toISOString().split("T")[0];
-            queryParams.date = dateStr;
-        }
-
-        try {
-            const res = await axios.get("http://localhost:5000/api/products", {
-                params: queryParams,
-            });
-            setProducts(res.data);
-        } catch (error) {
-            console.error("Error fetching products:", error);
-        }
-    };
+    const [filtered, setFiltered] = useState([]);
+    const [sortOrder, setSortOrder] = useState("");
+    const [dateFilter, setDateFilter] = useState("");
 
     useEffect(() => {
-        fetchProducts();
-    }, [selectedDate, sortOrder]);
+        axiosSecure.get("/products").then(res => {
+            setProducts(res.data);
+            setFiltered(res.data);
+        });
+    }, [axiosSecure]);
+
+    useEffect(() => {
+        let sorted = [...products];
+        if (sortOrder === "low-high") {
+            sorted.sort((a, b) => a.pricePerUnit - b.pricePerUnit);
+        } else if (sortOrder === "high-low") {
+            sorted.sort((a, b) => b.pricePerUnit - a.pricePerUnit);
+        }
+        setFiltered(sorted);
+    }, [sortOrder, products]);
+
+    useEffect(() => {
+        if (dateFilter) {
+            const filteredByDate = products.filter(
+                p => new Date(p.date).toISOString().split("T")[0] === dateFilter
+            );
+            setFiltered(filteredByDate);
+        } else {
+            setFiltered(products);
+        }
+    }, [dateFilter, products]);
 
     return (
-        <div className="flex flex-col lg:flex-row gap-6 p-4">
-
-            {/* 🔍 Sidebar Filter & Sort */}
-            <div className="lg:w-1/4 w-full bg-white p-4 rounded-xl shadow space-y-6 sticky top-6 h-fit">
-                <h2 className="text-xl font-bold text-green-600">🧭 Filter & Sort</h2>
-
-                {/* Date Picker */}
-                <div>
-                    <label className="block mb-1 text-gray-700 font-medium">📅 Filter by Date</label>
-                    <DatePicker
-                        selected={selectedDate}
-                        onChange={(date) => setSelectedDate(date)}
-                        className="w-full p-2 border rounded"
-                        placeholderText="Select a Date"
-                        dateFormat="yyyy-MM-dd"
+        <div className="max-w-7xl mx-auto px-4 py-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <h1 className="text-2xl font-bold">📦 All Market Products</h1>
+                <div className="flex flex-wrap gap-3">
+                    <select
+                        onChange={(e) => setSortOrder(e.target.value)}
+                        className="select select-bordered text-sm"
+                    >
+                        <option value="">Sort By</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                    </select>
+                    <input
+                        type="date"
+                        value={dateFilter}
+                        onChange={(e) => setDateFilter(e.target.value)}
+                        className="input input-bordered text-sm"
                     />
-                </div>
-
-                {/* Price Sort */}
-                <div>
-                    <label className="block mb-1 text-gray-700 font-medium">💵 Sort by Price</label>
-                    <div className="flex gap-2">
-                        <button
-                            className={`btn btn-sm ${sortOrder === "asc" ? "bg-green-500 text-white" : "bg-gray-100"}`}
-                            onClick={() => setSortOrder("asc")}
-                        >
-                            Low → High
-                        </button>
-                        <button
-                            className={`btn btn-sm ${sortOrder === "desc" ? "bg-green-500 text-white" : "bg-gray-100"}`}
-                            onClick={() => setSortOrder("desc")}
-                        >
-                            High → Low
-                        </button>
-                    </div>
                 </div>
             </div>
 
-            {/* Product Grid */}
-            <div className="lg:w-3/4 w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {products.length > 0 ? (
-                    products.map((item, i) => (
-                        <div key={i} className="bg-white p-4 rounded-xl shadow space-y-2">
-                            <img src={item.image} alt={item.name} className="w-full h-40 object-cover rounded" />
-                            <h3 className="text-lg font-bold">{item.name}</h3>
-                            <p>💵 ৳{item.price}</p>
-                            <p>📅 {item.date}</p>
-                            <p>🏪 {item.market}</p>
-                            <p>👨‍🌾 {item.vendor}</p>
-                            <button
-                                className="btn btn-sm bg-green-600 text-white mt-2"
-                                onClick={() => {
-                                    const user = localStorage.getItem("access-token");
-                                    if (!user) return window.location.href = "/login";
-                                    window.location.href = `/product/${item._id}`;
-                                }}
-                            >
-                                View Details
-                            </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {filtered.map((product, index) => (
+                    <motion.div
+                        key={product._id}
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="border rounded-xl bg-white p-4 shadow hover:shadow-md transition-all duration-200 group"
+                    >
+                        <div className="w-full h-40 flex justify-center items-center overflow-hidden rounded-lg mb-3">
+                            <img src={product.productImage} alt={product.itemName} className="object-contain h-full" />
                         </div>
-                    ))
-                ) : (
-                    <p className="col-span-full text-gray-500 text-center">No products found for this filter.</p>
-                )}
+
+                        <p className="text-xs text-gray-500 mb-1">Vegetables</p>
+                        <h2 className="text-base font-semibold text-gray-800 mb-1">{product.itemName}</h2>
+
+                        <div className="flex items-center gap-2 text-primary text-lg font-bold mb-2">
+                            ৳{product.pricePerUnit}
+                            <span className="line-through text-gray-400 text-sm">
+                                ৳{product.pricePerUnit + 5}
+                            </span>
+                        </div>
+
+                        <div className="text-xs text-gray-500 mb-1">
+                            📅 {new Date(product.date).toLocaleDateString()}
+                        </div>
+
+                        <div className="text-xs text-gray-500 mb-2">
+                            🏪 {product.marketName} <br />
+                            👨‍🌾 {product.vendorName}
+                        </div>
+
+                        <motion.button
+                            whileTap={{ scale: 0.95 }}
+                            whileHover={{ scale: 1.03 }}
+                            onClick={() => user ? navigate(`/details/${product._id}`) : navigate("/login")}
+                            className="btn btn-outline btn-primary btn-sm w-full group-hover:shadow"
+                        >
+                            🔍 View Details
+                        </motion.button>
+                    </motion.div>
+                ))}
             </div>
         </div>
     );
