@@ -24,6 +24,7 @@ import MyProducts from "../Dashboard/Vendor/MyProducts";
 import AddAdvertisement from "../Dashboard/Vendor/AddAdvertisement";
 import MyAdvertisements from "../Dashboard/Vendor/MyAdvertisements";
 import Products from "../Pages/Products"
+import UpdateProduct from "../Dashboard/Vendor/UpdateProduct";
 
 
 export const router = createBrowserRouter([
@@ -96,7 +97,9 @@ export const router = createBrowserRouter([
     },
     {
         path: "/dashboard",
-        element: <UserDashboard></UserDashboard>,
+        element: <PrivateRoute>
+            <UserDashboard></UserDashboard>
+        </PrivateRoute>,
         children: [
             {
                 path: "pricetrends",
@@ -131,6 +134,10 @@ export const router = createBrowserRouter([
             {
                 path: "myadvertisement",
                 element: <MyAdvertisements></MyAdvertisements>
+            },
+            {
+                path: "update-product/:id",
+                element: <UpdateProduct></UpdateProduct>
             }
         ]
     }

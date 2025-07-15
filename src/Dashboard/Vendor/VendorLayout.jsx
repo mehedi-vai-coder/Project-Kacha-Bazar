@@ -1,5 +1,7 @@
 // DashboardLayout.jsx
 import React from 'react';
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { NavLink, Outlet } from 'react-router-dom';
 import {
     FaHome,
@@ -12,6 +14,7 @@ import {
 const DashboardLayout = () => {
     return (
         <div className="flex min-h-screen">
+            <ToastContainer />
             {/* Sidebar */}
             <div className="w-16 md:w-64 bg-white border-r border-gray-200 flex flex-col">
                 <div className="hidden md:block px-6 py-3 border-b">
