@@ -6,7 +6,7 @@ import { AuthContext } from '../Context/AuthConext';
 
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
-    const { user, setUser, logOut, setShowUserLogin, setSearchQuery, searchQuery, getCartCount } = useContext(AuthContext);
+    const { user, setUser, logOut, setSearchQuery, searchQuery, getCartCount } = useContext(AuthContext);
     const navigate = useNavigate()
 
     useEffect(() => {
@@ -45,7 +45,7 @@ const Navbar = () => {
                     <button className="absolute -top-2 -right-3 text-xs text-white bg-primary w-[18px] h-[18px] rounded-full">{getCartCount()}</button>
                 </div>
 
-                {!user ? (<button onClick={() => setShowUserLogin(true)} className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition text-white rounded-full">
+                {!user ? (<button onClick={() => navigate('/login')} className="cursor-pointer px-8 py-2 bg-primary hover:bg-primary-dull transition text-white rounded-full">
                     Login
                 </button>)
                     :
@@ -84,8 +84,8 @@ const Navbar = () => {
                     {
                         !user ? (
                             <button onClick={() => {
-                                setOpen(false);
-                                setShowUserLogin(true);
+                                navigate('/login')
+
 
                             }} className="cursor-pointer px-6 py-2 mt-2 bg-primary hover:bg-primary-dull transition text-white rounded-full text-sm">
                                 Login

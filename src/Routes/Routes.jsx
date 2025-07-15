@@ -1,18 +1,22 @@
 import { createBrowserRouter } from "react-router";
 import HomeLayout from "../Layout/HomeLayout";
-import Login from "../Pages/Login";
 import About from "../Pages/About";
 import Contact from "../Pages/Contact";
 import MyProfile from "../Pages/MyProfile";
 import MyShopping from "../Pages/MyShopping";
 import Home from "../Pages/Home";
-import Register from "../Pages/Register";
 import AllProducts from "../Pages/AllProducts";
 import ProductCategory from "../Pages/ProductCategory";
 import ProductDetails from "../Pages/ProductDetails";
 import Cart from "../Pages/Cart";
 import AddAddress from "../Pages/AddAddress";
 import MyOrders from "../Pages/MyOrders";
+import VendorLogin from "../Pages/Vendor/VendorLogin";
+import VendorLayout from "../Components/Vendor/VendorLayout";
+import Login from "../Pages/Auth/Login";
+import Register from "../Pages/Auth/Register";
+
+
 
 
 export const router = createBrowserRouter([
@@ -75,5 +79,13 @@ export const router = createBrowserRouter([
             },
         ]
     },
+    {
+        path: "/vendor",
+        element: <VendorLogin></VendorLogin>
+    },
+    {
+        path: "/Dashboard",
+        element: <VendorLayout></VendorLayout>
+    }
 
 ]);
