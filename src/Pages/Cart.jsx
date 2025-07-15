@@ -2,12 +2,14 @@ import React, { useCallback, useContext, useEffect, useState } from "react"
 import { AuthContext } from "../Context/AuthConext"
 import { useNavigate } from "react-router-dom"
 import { assets, dummyAddress } from "../assets/assets";
+import useAuth from "../Hooks/useAuth";
 
 
 const Cart = () => {
     const navigate = useNavigate();
-    const { products, removeFromCart, getCartCount, getCartAmount, cartItems, updateCartItem } = useContext(AuthContext);
+    const { products, removeFromCart, getCartCount, getCartAmount, cartItems, updateCartItem } = useAuth();
     const [cartArray, setCartArray] = useState([]);
+    console.log(cartArray)
     const [addresses, setAddresses] = useState(dummyAddress);
     const [showAddress, setShowAddress] = useState(false)
     const [selectedAdress, setSelectedAdress] = useState(dummyAddress[0])

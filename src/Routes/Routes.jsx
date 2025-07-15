@@ -14,7 +14,15 @@ import MyOrders from "../Pages/MyOrders";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
 import PrivateRoute from "./PrivateRoute";
-
+import UserDashboard from "../Dashboard/User/UserDashboard";
+import PriceTrends from "../Dashboard/User/priceTrends";
+import MyOrderList from "../Dashboard/User/MyOrderList";
+import ManageWatchlist from "../Dashboard/User/ManageWatchlist";
+import VendorDashboard from "../Dashboard/Vendor/VendorLayout"
+import AddProduct from "../Dashboard/Vendor/AddProduct";
+import MyProducts from "../Dashboard/Vendor/MyProducts";
+import AddAdvertisement from "../Dashboard/Vendor/AddAdvertisement";
+import MyAdvertisements from "../Dashboard/Vendor/MyAdvertisements";
 
 
 
@@ -86,6 +94,46 @@ export const router = createBrowserRouter([
             },
         ]
     },
+    {
+        path: "/dashboard",
+        element: <UserDashboard></UserDashboard>,
+        children: [
+            {
+                path: "pricetrends",
+                element: <PriceTrends></PriceTrends>
+            },
+            {
+                path: "orderlist",
+                element: <MyOrderList></MyOrderList>
+            },
+            {
+                path: "watchlist",
+                element: <ManageWatchlist></ManageWatchlist>
+            },
+        ]
+    },
+    {
+        path: "/vendor",
+        element: <VendorDashboard></VendorDashboard>,
+        children: [
+            {
+                path: "addproduct",
+                element: <AddProduct></AddProduct>
+            },
+            {
+                path: "myproducts",
+                element: <MyProducts></MyProducts>
+            },
+            {
+                path: "addadvertisement",
+                element: <AddAdvertisement></AddAdvertisement>
+            },
+            {
+                path: "myadvertisement",
+                element: <MyAdvertisements></MyAdvertisements>
+            }
+        ]
+    }
 
 
 ]);
