@@ -5,7 +5,6 @@ import Contact from "../Pages/Contact";
 import MyProfile from "../Pages/MyProfile";
 import MyShopping from "../Pages/MyShopping";
 import Home from "../Pages/Home";
-import AllProducts from "../Pages/AllProducts";
 import ProductCategory from "../Pages/ProductCategory";
 import ProductDetails from "../Pages/ProductDetails";
 import Cart from "../Pages/Cart";
@@ -25,6 +24,7 @@ import AddAdvertisement from "../Dashboard/Vendor/AddAdvertisement";
 import MyAdvertisements from "../Dashboard/Vendor/MyAdvertisements";
 import Products from "../Pages/Products"
 import UpdateProduct from "../Dashboard/Vendor/UpdateProduct";
+import VendorDashboardHome from "../Dashboard/Vendor/VendorDashboardHome";
 
 
 export const router = createBrowserRouter([
@@ -117,10 +117,15 @@ export const router = createBrowserRouter([
     },
     {
         path: "/vendor",
-        element: <VendorDashboard></VendorDashboard>,
+        element: <PrivateRoute>
+            <VendorDashboard></VendorDashboard>
+        </PrivateRoute>,
         children: [
             {
                 index: true,
+                element: <VendorDashboardHome />
+            },
+            {
                 path: "addproduct",
                 element: <AddProduct></AddProduct>
             },
