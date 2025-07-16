@@ -120,6 +120,7 @@ export const router = createBrowserRouter([
         element: <VendorDashboard></VendorDashboard>,
         children: [
             {
+                index: true,
                 path: "addproduct",
                 element: <AddProduct></AddProduct>
             },
