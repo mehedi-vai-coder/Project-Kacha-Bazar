@@ -37,7 +37,7 @@ const AdminDashboardLayout = () => {
                     </NavLink>
 
                     <NavLink
-                        to="manage-users"
+                        to="all-users"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
                                 ? 'bg-indigo-500 text-white'
@@ -45,11 +45,11 @@ const AdminDashboardLayout = () => {
                         }
                     >
                         <FaUsers />
-                        <span className="hidden md:inline">Manage Users</span>
+                        <span className="hidden md:inline">👥 All users</span>
                     </NavLink>
 
                     <NavLink
-                        to="approve-products"
+                        to="all-products"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
                                 ? 'bg-indigo-500 text-white'
@@ -57,11 +57,12 @@ const AdminDashboardLayout = () => {
                         }
                     >
                         <FaCheckCircle />
-                        <span className="hidden md:inline">Approve Products</span>
+                        <span className="hidden md:inline">📋 All product
+                        </span>
                     </NavLink>
 
                     <NavLink
-                        to="ads-monitor"
+                        to="all-ads"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
                                 ? 'bg-indigo-500 text-white'
@@ -69,11 +70,12 @@ const AdminDashboardLayout = () => {
                         }
                     >
                         <FaBullhorn />
-                        <span className="hidden md:inline">Monitor Ads</span>
+                        <span className="hidden md:inline"> 📢 All  Advertisement
+                        </span>
                     </NavLink>
 
                     <NavLink
-                        to="stats"
+                        to="all-orders"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
                                 ? 'bg-indigo-500 text-white'
@@ -81,7 +83,8 @@ const AdminDashboardLayout = () => {
                         }
                     >
                         <FaChartPie />
-                        <span className="hidden md:inline">Reports & Stats</span>
+                        <span className="hidden md:inline">🛒 All Order
+                        </span>
                     </NavLink>
                 </nav>
             </aside>

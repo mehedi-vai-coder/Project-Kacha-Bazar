@@ -30,7 +30,7 @@ import AllProducts from "../Dashboard/Admin/AllProducts";
 import AllAdvertisements from "../Dashboard/Admin/AllAdvertisements";
 import AllOrders from "../Dashboard/Admin/AllOrders";
 import AdminDashboardLayout from "../Dashboard/Admin/AdminDashboardLayout";
-
+import ProductDetailsNew from "../Pages/ProductDetailsNew"
 
 export const router = createBrowserRouter([
     {
@@ -51,6 +51,10 @@ export const router = createBrowserRouter([
                 element: <PrivateRoute>
                     <ProductCategory></ProductCategory>
                 </PrivateRoute>
+            },
+            {
+                path: "/details/:id",
+                element: <PrivateRoute><ProductDetailsNew /></PrivateRoute>
             },
             {
                 path: "/products/:category/:id",

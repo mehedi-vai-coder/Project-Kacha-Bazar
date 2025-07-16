@@ -13,7 +13,7 @@ const ProductSection = () => {
     useEffect(() => {
         axiosSecure.get("/approved-products")
             .then(res => {
-                const today = new Date().toISOString().split("T")[0];
+                // const today = new Date().toISOString().split("T")[0];
                 const filtered = res.data
                     .filter(p => p.status === "approved")
                     .sort((a, b) => new Date(b.date) - new Date(a.date))
