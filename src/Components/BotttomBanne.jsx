@@ -4,7 +4,9 @@ import { assets, features } from '../assets/assets';
 const BotttomBanner = () => {
     return (
         <div className='relative mt-24'>
+            {/* "https://i.ibb.co/5hxxpHZ2/bottom-banner-image.png" */}
             <img src={assets.bottom_banner_image} alt="Banner" className='w-full hidden md:block' />
+            {/* "https://i.ibb.co/mmYHxfG/bottom-banner-image-sm.png" */}
             <img src={assets.bottom_banner_image_sm} alt="Banner" className='w-full md:hidden' />
             <div className='absolute inset-0 flex flex-col items-center md:items-end md:justify-center pt-16 md:pt-0 md:pr-24'>
                 <div>
