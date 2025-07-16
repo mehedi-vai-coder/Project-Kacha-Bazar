@@ -25,6 +25,11 @@ import MyAdvertisements from "../Dashboard/Vendor/MyAdvertisements";
 import Products from "../Pages/Products"
 import UpdateProduct from "../Dashboard/Vendor/UpdateProduct";
 import VendorDashboardHome from "../Dashboard/Vendor/VendorDashboardHome";
+import AllUsers from "../Dashboard/Admin/AllUsers ";
+import AllProducts from "../Dashboard/Admin/AllProducts";
+import AllAdvertisements from "../Dashboard/Admin/AllAdvertisements";
+import AllOrders from "../Dashboard/Admin/AllOrders";
+import AdminDashboardLayout from "../Dashboard/Admin/AdminDashboardLayout";
 
 
 export const router = createBrowserRouter([
@@ -145,6 +150,20 @@ export const router = createBrowserRouter([
                 path: "update-product/:id",
                 element: <UpdateProduct></UpdateProduct>
             }
+        ]
+    },
+    {
+        path: "/admin",
+        element: (
+            <PrivateRoute role="admin">
+                <AdminDashboardLayout />
+            </PrivateRoute>
+        ),
+        children: [
+            { path: "all-users", element: <AllUsers /> },
+            { path: "all-products", element: <AllProducts /> },
+            { path: "all-ads", element: <AllAdvertisements /> },
+            { path: "all-orders", element: <AllOrders /> },
         ]
     }
 
