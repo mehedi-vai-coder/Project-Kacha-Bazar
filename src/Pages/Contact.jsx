@@ -85,12 +85,12 @@ const ContactSection = () => {
                     title="Email"
                     details={
                         <>
-                            <a href="mailto:info@expertwebdesigning.com" className="hover:underline">
-                                info@expertwebdesigning.com
+                            <a href="info@expertwebdesigning.com" className="hover:underline">
+                                info@expertwebd.com
                             </a>
                             <br />
-                            <a href="mailto:sales@expertwebdesigning.com" className="hover:underline">
-                                sales@expertwebdesigning.com
+                            <a href="sales@expertwebdesigning.com" className="hover:underline">
+                                sales@expertwebdes.com
                             </a>
                         </>
                     }
