@@ -1,41 +1,43 @@
 import React from 'react';
-import useAuth from '../../Hooks/useAuth';
+
 import { useLocation, useNavigate } from 'react-router';
-// import useAxios from '../../Hooks/useAxios';
+import useAuth from '../../Hooks/useAuth';
+import useAxios from '../../Hooks/useAxios';
+
+
 
 const SocialLogin = () => {
-    const { signInWithGoogle } = useAuth();
+    const { googleLogin } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
     const from = location.state?.from || '/';
-    // const axiosInstance = useAxios();
+    const axiosInstance = useAxios();
 
     const handleGoogleSingIn = () => {
-        signInWithGoogle()
+        googleLogin()
             .then(async (result) => {
+                console.log(result.user);
                 const user = result.user;
-                // const userInfo = {
-                //     email: user.email,
-                //     name: user.displayName,
-                //     photoURL: user.photoURL,
-                //     uid: user.uid,
-                //     role: 'user',
-                //     provider: user.providerData[0]?.providerId || 'google',
-                //     created_at: new Date().toISOString(),
-                //     last_log_in: new Date().toISOString(),
-                // };
+                // update userInfo in the db
+                const userInfo = {
+                    email: user.email,
+                    role: "user", //default user
+                    created_at: new Date().toISOString(),
+                    last_log_in: new Date().toISOString()
 
-                try {
-                    // const res = await axiosInstance.post('/users', userInfo);
-                    // console.log('user update info', res.data);
-                    navigate(from);
-                } catch (error) {
-                    console.error('Error saving user:', error);
                 }
+
+                const res = await axiosInstance.post('/users', userInfo)
+                console.log("user Update info", res.data)
+
+
+
+                navigate(from);
             })
             .catch(error => {
-                console.error('Google Sign-In Error:', error);
-            });
+                console.log(error);
+            })
+
     };
 
     return (

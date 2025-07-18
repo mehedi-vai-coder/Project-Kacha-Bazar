@@ -3,32 +3,52 @@ import { useForm } from 'react-hook-form';
 import useAuth from '../../Hooks/useAuth';
 import { Link, Navigate } from 'react-router-dom';
 import SocialLogin from './SocialLogin';
-// import axios from 'axios';
+import axios from 'axios';
+import useAxios from '../../Hooks/useAxios';
 
 const Register = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
-    const { createUser, updateUserProfile } = useAuth();
-    // const [profile, setProfile] = useState('');
+    const { createUser, updateUserInfo } = useAuth();
+    const [profile, setProfile] = useState('');
     const [loading, setLoading] = useState(false);
-    const from = location.state?.from || '/';
+    const axiosInstance = useAxios();
+    // const from = location.state?.from || '/';
     const onSubmit = async (data) => {
-        setLoading(true);
-        try {
-            const result = await createUser(data.email, data.password);
-            console.log(result.user);
-            Navigate(from);
-            const userProfile = {
-                displayName: data.name,
-                // photoURL: profile,
-            };
+        console.log(data)
+        // setLoading(true);
+        createUser(data.email, data.password)
+            .then(async (result) => {
+                console.log(result.user)
 
-            await updateUserProfile(userProfile);
-            console.log('Profile updated successfully');
-        } catch (error) {
-            console.error('Registration error:', error);
-        } finally {
-            setLoading(false);
-        }
+                // update userInfo in the db
+                const userInfo = {
+                    email: data.email,
+                    role: "user", //default user
+                    created_at: new Date().toISOString(),
+                    last_log_in: new Date().toISOString()
+
+                }
+
+                const userRes = await axiosInstance.post('/users', userInfo)
+                console.log(userRes.data);
+
+                // update userInfo in the firebase
+                const userProfile = {
+                    displayName: data.name,
+                    photoUrl: profile
+                }
+                updateUserInfo(userProfile)
+                    .then(() => {
+                        console.log("profile updated ")
+                    })
+                    .catch(error => {
+                        console.log(error)
+                    })
+                setLoading(false)
+            })
+            .catch(error => {
+                console.log(error)
+            })
     };
 
     const handleImageUpload = async (e) => {
@@ -37,9 +57,9 @@ const Register = () => {
         formData.append('image', image);
 
         try {
-            // const imageUploadUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMAGE_KYE}`;
-            // const res = await axios.post(imageUploadUrl, formData);
-            // setProfile(res.data.data.url);
+            const imageUploadUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMAGE_KYE}`;
+            const res = await axios.post(imageUploadUrl, formData);
+            setProfile(res.data.data.url);
         } catch (error) {
             console.error('Image upload failed:', error);
         }

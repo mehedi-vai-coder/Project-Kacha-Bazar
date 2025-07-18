@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signOut, onAuthStateChanged, updateProfile, signInWithPopup, } from "firebase/auth";
 import app from "../firebase/firebase.config";
 import { AuthContext } from "./AuthConext";
 import { dummyProducts } from "../assets/assets";
@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 
 
 const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
+const Provider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
 
@@ -96,9 +96,13 @@ const AuthProvider = ({ children }) => {
 
     // Google Login
     const googleLogin = () => {
-        setLoading(true);
-        return signInWithPopup(auth, googleProvider);
-    };
+        return signInWithPopup(auth, Provider);
+    }
+
+    // Update userProfile
+    const updateUserInfo = profileInfo => {
+        return updateProfile(auth.currentUser, profileInfo)
+    }
 
     // Logout
     const logOut = () => {
@@ -117,7 +121,7 @@ const AuthProvider = ({ children }) => {
     }, []);
 
     const authInfo = {
-        user, loading, createUser, signIn, googleLogin, logOut, isVendor, setIsVerdor, products, addToCart, updateCartItem, removeFromCart, cartItems, setSearchQuery, searchQuery, getCartCount, getCartAmount,
+        user, loading, createUser, signIn, logOut, isVendor, setIsVerdor, products, addToCart, updateCartItem, removeFromCart, cartItems, setSearchQuery, searchQuery, getCartCount, getCartAmount, updateUserInfo, googleLogin
     };
 
     return (
