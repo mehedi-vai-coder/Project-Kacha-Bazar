@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../Hooks/useAuth';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import SocialLogin from './SocialLogin';
 import axios from 'axios';
 import useAxios from '../../Hooks/useAxios';
@@ -11,45 +11,50 @@ const Register = () => {
     const { createUser, updateUserInfo } = useAuth();
     const [profile, setProfile] = useState('');
     const [loading, setLoading] = useState(false);
+    const location = useLocation();
+    const navigate = useNavigate();
+    const from = location.state?.from || '/';
     const axiosInstance = useAxios();
-    // const from = location.state?.from || '/';
+
     const onSubmit = async (data) => {
-        console.log(data)
-        // setLoading(true);
+        setLoading(true);
         createUser(data.email, data.password)
             .then(async (result) => {
-                console.log(result.user)
+                console.log(result.user);
 
-                // update userInfo in the db
                 const userInfo = {
+                    name: data.name, // ✅ include name
                     email: data.email,
-                    role: "user", //default user
+                    role: "user",
                     created_at: new Date().toISOString(),
-                    last_log_in: new Date().toISOString()
+                    last_log_in: new Date().toISOString(),
+                    profile: profile
+                };
 
-                }
-
-                const userRes = await axiosInstance.post('/users', userInfo)
+                const userRes = await axiosInstance.post('/users', userInfo);
                 console.log(userRes.data);
 
-                // update userInfo in the firebase
                 const userProfile = {
                     displayName: data.name,
-                    photoUrl: profile
-                }
+                    photoURL: profile
+                };
+
                 updateUserInfo(userProfile)
                     .then(() => {
-                        console.log("profile updated ")
+                        navigate(from);
+                        console.log("Profile updated");
                     })
                     .catch(error => {
-                        console.log(error)
-                    })
-                setLoading(false)
+                        console.log(error);
+                    });
+                setLoading(false);
             })
             .catch(error => {
-                console.log(error)
-            })
+                console.log(error);
+                setLoading(false);
+            });
     };
+
 
     const handleImageUpload = async (e) => {
         const image = e.target.files[0];
@@ -128,7 +133,7 @@ const Register = () => {
                     {/* Login Link */}
                     <p className="text-center text-sm mt-4">
                         Already have an account?
-                        <Link to="/login" className="text-blue-500 font-medium hover:underline ml-1">Login</Link>
+                        <Link state={{ from }} to="/login" className="text-blue-500 font-medium hover:underline ml-1">Login</Link>
                     </p>
                 </form>
                 {/* social Login */}

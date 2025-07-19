@@ -1,23 +1,23 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png'
 import { assets } from '../assets/assets'
 import useAuth from '../Hooks/useAuth';
 
+
 const Navbar = () => {
     const [open, setOpen] = React.useState(false)
-    const { user, setUser, logOut, setSearchQuery, searchQuery, getCartCount } = useAuth();
-    // console.log(user)
+    const { user, logOut, setSearchQuery, getCartCount } = useAuth();
     const navigate = useNavigate()
 
-    useEffect(() => {
-        if (searchQuery.length > 0) {
-            navigate('/products')
-        }
-    }, [searchQuery, navigate])
+    console.log
+    // useEffect(() => {
+    //     if (searchQuery.length > 0) {
+    //         navigate('/products')
+    //     }
+    // }, [searchQuery, navigate])
 
     const logout = async () => {
-        setUser(null);
         logOut();
         navigate('/')
 

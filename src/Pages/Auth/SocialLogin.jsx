@@ -31,7 +31,6 @@ const SocialLogin = () => {
                 console.log("user Update info", res.data)
 
 
-
                 navigate(from);
             })
             .catch(error => {
