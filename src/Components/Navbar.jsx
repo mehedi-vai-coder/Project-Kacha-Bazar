@@ -71,7 +71,6 @@ const Navbar = () => {
                         </button>
                         {profileMenuOpen && (
                             <ul className='absolute top-12 right-0 bg-white shadow border border-gray-200 py-2.5 w-36 rounded-md text-sm z-40'>
-                                <li onClick={() => { navigate('/my-orders'); setProfileMenuOpen(false); }} className='p-2 px-4 hover:bg-primary/10 cursor-pointer'>My Orders</li>
                                 <li onClick={logout} className='p-2 px-4 hover:bg-primary/10 cursor-pointer'>Logout</li>
                             </ul>
                         )}
@@ -91,7 +90,6 @@ const Navbar = () => {
                 <div className="absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex-col items-start gap-2 px-5 text-sm md:hidden z-50">
                     <NavLink onClick={() => setOpen(false)} to='/'>Home</NavLink>
                     <NavLink onClick={() => setOpen(false)} to='/products'>All Products</NavLink>
-                    {user && <NavLink onClick={() => setOpen(false)} to='/my-orders'>My Orders</NavLink>}
                     <NavLink onClick={() => setOpen(false)} to='/contact'>Contact</NavLink>
                     {!user ? (
                         <button

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import useAxiosSecure from "../Hooks/UseAxiosSecure";
 import useAuth from "../Hooks/useAuth";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 import useUserRole from "../Hooks/useRole";
 
@@ -39,7 +39,38 @@ const ProductDetails = () => {
                 .then(res => setInWatchlist(res.data.exists))
                 .catch(() => { });
         }
-    }, [id, user]);
+    }, [id, user, axiosSecure]);
+
+    const handleBuyNow = async () => {
+        if (!user) return toast.error("Please login first");
+        if (!product) return;
+
+        const latestPrice = product.prices?.[product.prices.length - 1]?.price || 0;
+
+        const order = {
+            productId: product._id,
+            itemName: product.itemName,
+            image: product.productImage,
+            marketName: product.marketName,
+            vendorEmail: product.vendorEmail,
+            vendorName: product.vendorName,
+            userEmail: user.email,
+            price: latestPrice,
+            status: "unpaid", // for now
+            orderedAt: new Date()
+        };
+
+        try {
+            const res = await axiosSecure.post("/orders", order);
+            if (res.data.insertedId) {
+                toast.success("✅ Order placed. Proceed to payment chekout your Orders");
+
+                // You can navigate to My Orders page here if you want
+            }
+        } catch (err) {
+            toast.error("❌ Failed to place order", err);
+        }
+    };
 
     const handleWatchlistToggle = async () => {
         if (!user) {
@@ -118,6 +149,7 @@ const ProductDetails = () => {
 
     return (
         <div className="max-w-4xl mx-auto p-6 bg-white shadow rounded-lg space-y-4">
+            <ToastContainer></ToastContainer>
             <h1 className="text-2xl font-bold">{product.itemName}</h1>
             {product.productImage ? (
                 <img
@@ -157,9 +189,9 @@ const ProductDetails = () => {
             {/* Buy Button */}
             <button
                 className="btn btn-sm btn-primary ml-3"
-                onClick={() => toast.info("🛒 Stripe Payment Integration coming soon!")}
+                onClick={handleBuyNow}
             >
-                🛒 Buy Product
+                🛒 Buy Now
             </button>
             <div className="mt-6">
                 <h3 className="text-lg font-bold">🗣️ Reviews & Comments</h3>

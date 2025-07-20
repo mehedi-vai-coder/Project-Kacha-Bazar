@@ -3,10 +3,12 @@ import MainBanner from '../Components/MainBanner';
 import BotttomBanner from '../Components/BotttomBanne';
 import NewsLetter from '../Components/NewsLetter';
 import ProductSection from '../Pages/ProductSection'
+import { ToastContainer } from 'react-toastify';
 
 const Home = () => {
     return (
         <div className='mt-10'>
+            <ToastContainer position="top-center" autoClose={3000} />
             <MainBanner></MainBanner>
             <ProductSection></ProductSection>
             <BotttomBanner></BotttomBanner>

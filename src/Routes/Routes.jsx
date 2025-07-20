@@ -21,7 +21,7 @@ import AllUsers from "../Pages/Dashboard/Admin/AllUsers ";
 import AllAdvertisements from "../Pages/Dashboard/Admin/AllAdvertisements";
 import DashboardRouter from "../Pages/Dashboard/DashboardRouter";
 import AdminAllProducts from "../Pages/Dashboard/Admin/AllProducts";
-import ProductDetailsNew from "../Pages/ProductDetailsNew";
+import ProductDetailsNew from "../Pages/ProductDetails";
 import UpdateProduct from "../Pages/Dashboard/Vendor/UpdateProduct"
 
 
