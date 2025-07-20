@@ -3,11 +3,16 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Swal from "sweetalert2"; // 🧠 SweetAlert2 import
 import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
+import useAuth from "../../../Hooks/useAuth";
 
 
 const AddProduct = () => {
-    const [vendorEmail] = useState("vendor@example.com");
-    const [vendorName] = useState("Mr. Vendor");
+    const { user } = useAuth();
+    // console.log(user)
+    const [vendorEmail] = useState(user.email);
+    const [vendorName] = useState(user.
+        displayName
+    );
     const [marketName, setMarketName] = useState("");
     const [marketDescription, setMarketDescription] = useState("");
     const [date, setDate] = useState(new Date());

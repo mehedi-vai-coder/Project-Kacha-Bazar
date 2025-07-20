@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fa';
 import { BiLogOut } from 'react-icons/bi';
 import useAuth from '../../../Hooks/useAuth';
+import { ToastContainer } from 'react-toastify';
 
 const sidebarLinks = [
     { name: 'Home', path: '/', icon: <FaHome /> },
@@ -26,6 +27,7 @@ const VendorDashboard = () => {
 
     return (
         <div className="flex min-h-screen bg-gradient-to-br from-indigo-50 via-white to-indigo-100">
+            <ToastContainer position="top-right" autoClose={3000} />
             {/* Sidebar */}
             <aside className="w-16 md:w-64 bg-white border-r shadow-sm flex flex-col">
                 <div className="hidden md:flex justify-center items-center p-4 border-b bg-indigo-100 text-indigo-700 font-bold text-lg">

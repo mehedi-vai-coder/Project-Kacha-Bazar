@@ -16,7 +16,7 @@ const MyAdvertisements = () => {
     // Load Ads
     useEffect(() => {
         if (user?.email) {
-            axiosSecure.get(`/advertisements?vendorEmail=${user.email}`)
+            axiosSecure.get(`/advertisements?vendor=${user.email}`)
                 .then(res => setAds(res.data))
                 .catch(() => toast.error("❌ Failed to fetch advertisements"));
         }

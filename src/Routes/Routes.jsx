@@ -2,14 +2,7 @@ import { createBrowserRouter } from "react-router";
 import HomeLayout from "../Layout/HomeLayout";
 import About from "../Pages/About";
 import Contact from "../Pages/Contact";
-import MyProfile from "../Pages/MyProfile";
-import MyShopping from "../Pages/MyShopping";
 import Home from "../Pages/Home";
-import ProductCategory from "../Pages/ProductCategory";
-import ProductDetails from "../Pages/ProductDetails";
-import Cart from "../Pages/Cart";
-import AddAddress from "../Pages/AddAddress";
-import MyOrders from "../Pages/MyOrders";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
 import PrivateRoute from "./PrivateRoute";
@@ -29,7 +22,7 @@ import AllAdvertisements from "../Pages/Dashboard/Admin/AllAdvertisements";
 import DashboardRouter from "../Pages/Dashboard/DashboardRouter";
 import AdminAllProducts from "../Pages/Dashboard/Admin/AllProducts";
 import ProductDetailsNew from "../Pages/ProductDetailsNew";
-
+import UpdateProduct from "../Pages/Dashboard/Vendor/UpdateProduct"
 
 
 
@@ -48,36 +41,12 @@ export const router = createBrowserRouter([
                 element: <Products></Products>
             },
             {
-                path: "/products/:category",
-                element: <PrivateRoute>
-                    <ProductCategory></ProductCategory>
-                </PrivateRoute>
-            },
-            {
                 path: "/details/:id",
                 element: <PrivateRoute><ProductDetailsNew /></PrivateRoute>
             },
             {
-                path: "/products/:category/:id",
-                element: <PrivateRoute>
-                    <ProductDetails></ProductDetails>
-                </PrivateRoute>
-            },
-            {
-                path: "/cart",
-                element: <PrivateRoute>
-                    <Cart></Cart>
-                </PrivateRoute>
-            },
-            {
-                path: "/add-address",
-                element: <AddAddress></AddAddress>
-            },
-            {
-                path: "/my-orders",
-                element: <PrivateRoute>
-                    <MyOrders></MyOrders>
-                </PrivateRoute>
+                path: "/update-product/:id",
+                element: <UpdateProduct></UpdateProduct>
             },
             {
                 path: "/login",
@@ -94,14 +63,6 @@ export const router = createBrowserRouter([
             {
                 path: "/contact",
                 element: <Contact></Contact>
-            },
-            {
-                path: "/my-profile",
-                element: <MyProfile></MyProfile>
-            },
-            {
-                path: "/my-shopping",
-                element: <MyShopping></MyShopping>
             },
         ]
     },

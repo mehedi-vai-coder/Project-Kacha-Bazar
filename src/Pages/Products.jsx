@@ -16,8 +16,9 @@ const AllProducts = () => {
 
     useEffect(() => {
         axiosSecure.get("/products").then(res => {
-            setProducts(res.data);
-            setFiltered(res.data);
+            const approvedProducts = res.data.filter(p => p.status === "approved");
+            setProducts(approvedProducts);
+            setFiltered(approvedProducts);
         });
     }, [axiosSecure]);
 

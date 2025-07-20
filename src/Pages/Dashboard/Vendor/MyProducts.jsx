@@ -69,7 +69,7 @@ const MyProducts = () => {
                                 </td>
                                 <td className="flex gap-2 justify-center">
                                     <button
-                                        onClick={() => navigate(`/vendor/update-product/${product._id}`)}
+                                        onClick={() => navigate(`/update-product/${product._id}`)}
                                         className="btn btn-sm btn-info text-white"
                                     >
                                         Update

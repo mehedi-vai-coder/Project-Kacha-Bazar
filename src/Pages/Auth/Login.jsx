@@ -19,7 +19,6 @@ const Login = () => {
         signIn(data.email, data.password)
             .then(result => {
                 navigate(from, { replace: true });
-                console.log(result.user);
             })
             .catch(error => {
                 console.log(error);

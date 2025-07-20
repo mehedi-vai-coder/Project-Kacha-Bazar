@@ -2,14 +2,18 @@ import React, { useState } from "react";
 
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
+import useAuth from "../../../Hooks/useAuth";
 
 const AddAdvertisement = () => {
+    const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
     const [formData, setFormData] = useState({
         title: "",
         description: "",
         imageUrl: "",
-        status: "pending"
+        status: "pending",
+        vendor: user.email
+
     });
 
     const handleChange = e => {
@@ -20,11 +24,12 @@ const AddAdvertisement = () => {
     const handleSubmit = async e => {
         e.preventDefault();
         try {
-            await axiosSecure.post("/advertisements", formData);
+            const res = await axiosSecure.post("/advertisements", formData);
+            console.log("Submitted Advertisement:", res.data);
             toast.success("✅ Advertisement submitted!");
             setFormData({ title: "", description: "", imageUrl: "", status: "pending" });
         } catch (error) {
-            console.log(error)
+            console.log("Ad Submit Error:", error);
             toast.error("❌ Failed to submit ad");
         }
     };

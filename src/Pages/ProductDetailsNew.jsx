@@ -4,16 +4,20 @@ import useAxiosSecure from "../Hooks/UseAxiosSecure";
 import useAuth from "../Hooks/useAuth";
 import { toast } from "react-toastify";
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+import useUserRole from "../Hooks/useRole";
 
 const ProductDetails = () => {
     const { id } = useParams();
     const axiosSecure = useAxiosSecure();
-    const { user, userRole } = useAuth();
+    const { user } = useAuth();
     const [product, setProduct] = useState(null);
     const [comment, setComment] = useState("");
     const [rating, setRating] = useState(5);
     const [chartData, setChartData] = useState([]);
     const [reviews, setReviews] = useState([]);
+    const { role } = useUserRole();
+    const [inWatchlist, setInWatchlist] = useState(false);
+
 
     useEffect(() => {
         axiosSecure.get(`/products/${id}`)
@@ -29,13 +33,58 @@ const ProductDetails = () => {
             .catch(() => toast.error("❌ Failed to load reviews"));
     }, [id, axiosSecure]);
 
+    useEffect(() => {
+        if (user?.email) {
+            axiosSecure.get(`/watchlist/check?productId=${id}&userEmail=${user.email}`)
+                .then(res => setInWatchlist(res.data.exists))
+                .catch(() => { });
+        }
+    }, [id, user]);
 
-    const handleWatchlist = () => {
-        axiosSecure.post("/watchlist", {
+    const handleWatchlistToggle = async () => {
+        if (!user) {
+            return toast.error("Please login first");
+        }
+
+        if (!product) return;
+
+        const latestPriceObj = product.prices?.[product.prices.length - 1] || {};
+
+        const watchlistItem = {
             productId: product._id,
-            userEmail: user.email
-        }).then(() => toast.success("⭐ Added to watchlist"))
-            .catch(() => toast.error("❌ Already in watchlist"));
+            itemName: product.itemName,
+            image: product.productImage,
+            marketName: product.marketName,
+            vendorEmail: product.vendorEmail,
+            vendorName: product.vendorName,
+            userEmail: user.email,
+            date: product.date,
+            price: latestPriceObj.price || 0,
+            addedAt: new Date()
+        };
+
+        try {
+            if (inWatchlist) {
+                // Remove from watchlist
+                const res = await axiosSecure.delete(`/watchlist?productId=${product._id}&userEmail=${user.email}`);
+                if (res.data.deletedCount > 0) {
+                    toast.success("Removed from Watchlist");
+                    setInWatchlist(false);
+                }
+            } else {
+                // Add full product data to watchlist
+                const res = await axiosSecure.post("/watchlist", watchlistItem);
+                if (res.data.insertedId || res.data.inserted) {
+                    toast.success("Added to Watchlist");
+                    setInWatchlist(true);
+                } else {
+                    toast.error(res.data.message || "Already in Watchlist");
+                }
+            }
+        } catch (error) {
+            toast.error("Something went wrong");
+            console.error(error);
+        }
     };
 
     const handleReview = () => {
@@ -96,9 +145,12 @@ const ProductDetails = () => {
             </div>
 
             {/* Add to Watchlist Button */}
-            {user && userRole === "user" && (
-                <button onClick={handleWatchlist} className="btn btn-sm btn-outline btn-warning">
-                    ⭐ Add to Watchlist
+            {role === "user" && (
+                <button
+                    onClick={handleWatchlistToggle}
+                    className={`btn btn-sm ${inWatchlist ? "btn-warning" : "btn-outline btn-warning"}`}
+                >
+                    {inWatchlist ? "⭐ In Watchlist (Click to Remove)" : "⭐ Add to Watchlist"}
                 </button>
             )}
 
