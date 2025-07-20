@@ -10,12 +10,7 @@ const Navbar = () => {
     const { user, logOut, setSearchQuery, getCartCount } = useAuth();
     const navigate = useNavigate()
 
-    console.log
-    // useEffect(() => {
-    //     if (searchQuery.length > 0) {
-    //         navigate('/products')
-    //     }
-    // }, [searchQuery, navigate])
+
 
     const logout = async () => {
         logOut();

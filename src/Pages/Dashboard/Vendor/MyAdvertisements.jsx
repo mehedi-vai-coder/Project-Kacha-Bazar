@@ -1,34 +1,34 @@
 import React, { useEffect, useState } from "react";
-import useAxiosSecure from "../../Hooks/UseAxiosSecure";
-import { toast } from "react-toastify";
 
-const AllAdvertisements = () => {
+
+import { toast } from "react-toastify";
+import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
+import useAuth from "../../../Hooks/useAuth";
+
+
+const MyAdvertisements = () => {
+    const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
     const [ads, setAds] = useState([]);
     const [editingAd, setEditingAd] = useState(null);
     const [deletingAdId, setDeletingAdId] = useState(null);
 
-    // Load all ads
-    const fetchAds = async () => {
-        try {
-            const res = await axiosSecure.get("/advertisements");
-            setAds(res.data);
-        } catch {
-            toast.error("❌ Failed to load ads");
-        }
-    };
-
+    // Load Ads
     useEffect(() => {
-        fetchAds();
-    }, []);
+        if (user?.email) {
+            axiosSecure.get(`/advertisements?vendorEmail=${user.email}`)
+                .then(res => setAds(res.data))
+                .catch(() => toast.error("❌ Failed to fetch advertisements"));
+        }
+    }, [axiosSecure, user]);
 
-    // Handle delete
+    // Handle Delete
     const handleDelete = async () => {
         try {
             const res = await axiosSecure.delete(`/advertisements/${deletingAdId}`);
             if (res.data.deletedCount > 0) {
-                toast.success("🗑️ Advertisement deleted");
-                setAds((prev) => prev.filter((ad) => ad._id !== deletingAdId));
+                toast.success("✅Advertisement deleted");
+                setAds(prev => prev.filter(ad => ad._id !== deletingAdId));
                 setDeletingAdId(null);
             }
         } catch {
@@ -36,34 +36,26 @@ const AllAdvertisements = () => {
         }
     };
 
-    // Handle update submit
+    // Handle Update
     const handleUpdate = async (e) => {
         e.preventDefault();
         const { _id, ...updatedAd } = editingAd;
+
         try {
             await axiosSecure.patch(`/advertisements/${_id}`, updatedAd);
             toast.success("✅ Advertisement updated");
             setEditingAd(null);
-            fetchAds();
+            // Refresh list
+            const res = await axiosSecure.get(`/advertisements?vendorEmail=${user.email}`);
+            setAds(res.data);
         } catch {
             toast.error("❌ Update failed");
         }
     };
 
-    // Handle status change
-    const handleStatusChange = async (id, newStatus) => {
-        try {
-            await axiosSecure.patch(`/advertisements/${id}`, { status: newStatus });
-            toast.success("🔄 Status updated");
-            fetchAds();
-        } catch {
-            toast.error("❌ Failed to update status");
-        }
-    };
-
     return (
         <div className="max-w-6xl mx-auto p-4">
-            <h2 className="text-2xl font-bold mb-6">🛠️ All Advertisements (Admin)</h2>
+            <h2 className="text-2xl font-bold mb-6">📢 My Advertisements</h2>
 
             <div className="overflow-x-auto">
                 <table className="table w-full">
@@ -71,27 +63,19 @@ const AllAdvertisements = () => {
                         <tr className="bg-base-200 text-sm">
                             <th>Title</th>
                             <th>Description</th>
-                            <th>Vendor</th>
                             <th>Status</th>
                             <th className="text-center">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {ads.map((ad) => (
+                        {ads.map(ad => (
                             <tr key={ad._id}>
                                 <td>{ad.title}</td>
                                 <td>{ad.description}</td>
-                                <td>{ad.vendorEmail}</td>
                                 <td>
-                                    <select
-                                        value={ad.status}
-                                        onChange={(e) => handleStatusChange(ad._id, e.target.value)}
-                                        className="select select-bordered select-sm"
-                                    >
-                                        <option value="pending">Pending</option>
-                                        <option value="approved">Approved</option>
-                                        <option value="rejected">Rejected</option>
-                                    </select>
+                                    <span className={`badge ${ad.status === "approved" ? "badge-success" : "badge-warning"}`}>
+                                        {ad.status}
+                                    </span>
                                 </td>
                                 <td className="flex gap-2 justify-center">
                                     <button
@@ -122,41 +106,27 @@ const AllAdvertisements = () => {
                             <input
                                 name="title"
                                 value={editingAd.title}
-                                onChange={(e) =>
-                                    setEditingAd({ ...editingAd, title: e.target.value })
-                                }
+                                onChange={e => setEditingAd({ ...editingAd, title: e.target.value })}
                                 className="input input-bordered w-full"
                                 required
                             />
                             <textarea
                                 name="description"
                                 value={editingAd.description}
-                                onChange={(e) =>
-                                    setEditingAd({ ...editingAd, description: e.target.value })
-                                }
+                                onChange={e => setEditingAd({ ...editingAd, description: e.target.value })}
                                 className="textarea textarea-bordered w-full"
                                 required
                             />
                             <input
                                 name="imageUrl"
                                 value={editingAd.imageUrl}
-                                onChange={(e) =>
-                                    setEditingAd({ ...editingAd, imageUrl: e.target.value })
-                                }
+                                onChange={e => setEditingAd({ ...editingAd, imageUrl: e.target.value })}
                                 className="input input-bordered w-full"
                                 required
                             />
                             <div className="flex justify-end gap-2 pt-2">
-                                <button
-                                    onClick={() => setEditingAd(null)}
-                                    type="button"
-                                    className="btn"
-                                >
-                                    Cancel
-                                </button>
-                                <button type="submit" className="btn btn-primary">
-                                    Save
-                                </button>
+                                <button onClick={() => setEditingAd(null)} type="button" className="btn">Cancel</button>
+                                <button type="submit" className="btn btn-primary">Save</button>
                             </div>
                         </form>
                     </div>
@@ -170,12 +140,8 @@ const AllAdvertisements = () => {
                         <h3 className="text-lg font-semibold">❗ Confirm Deletion</h3>
                         <p>Are you sure you want to delete this ad?</p>
                         <div className="flex justify-end gap-2">
-                            <button onClick={() => setDeletingAdId(null)} className="btn">
-                                Cancel
-                            </button>
-                            <button onClick={handleDelete} className="btn btn-error text-white">
-                                Delete
-                            </button>
+                            <button onClick={() => setDeletingAdId(null)} className="btn">Cancel</button>
+                            <button onClick={handleDelete} className="btn btn-error text-white">Delete</button>
                         </div>
                     </div>
                 </div>
@@ -184,4 +150,4 @@ const AllAdvertisements = () => {
     );
 };
 
-export default AllAdvertisements;
+export default MyAdvertisements;

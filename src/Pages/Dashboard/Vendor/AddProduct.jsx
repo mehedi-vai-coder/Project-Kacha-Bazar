@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import Swal from "sweetalert2"; // 🧠 SweetAlert2 import
-import useAxiosSecure from "../../Hooks/UseAxiosSecure";
+import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
+
 
 const AddProduct = () => {
     const [vendorEmail] = useState("vendor@example.com");

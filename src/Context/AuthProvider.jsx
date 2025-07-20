@@ -12,11 +12,12 @@ const Provider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
 
     const [user, setUser] = useState(null);
-    const [isVendor, setIsVerdor] = useState(false)
     const [loading, setLoading] = useState(true);
     const [products, setProducts] = useState([]);
     const [cartItems, setCartItems] = useState({});
     const [searchQuery, setSearchQuery] = useState({});
+
+
 
     // fetch all products
     const fetchProducts = async () => {
@@ -121,7 +122,7 @@ const AuthProvider = ({ children }) => {
     }, []);
 
     const authInfo = {
-        user, loading, createUser, signIn, logOut, isVendor, setIsVerdor, products, addToCart, updateCartItem, removeFromCart, cartItems, setSearchQuery, searchQuery, getCartCount, getCartAmount, updateUserInfo, googleLogin
+        user, loading, createUser, signIn, logOut, products, addToCart, updateCartItem, removeFromCart, cartItems, setSearchQuery, searchQuery, getCartCount, getCartAmount, updateUserInfo, googleLogin
     };
 
     return (

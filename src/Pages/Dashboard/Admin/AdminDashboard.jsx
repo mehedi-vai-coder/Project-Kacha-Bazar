@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import {
@@ -10,7 +10,18 @@ import {
     FaChartPie
 } from "react-icons/fa";
 
-const AdminDashboardLayout = () => {
+const AdminDashboard = () => {
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        // ✅ You can add Firebase signOut() or your custom logout logic here
+        // Example (if using Firebase):
+        // signOut(auth).then(() => navigate("/login"));
+
+        console.log("Logging out...");
+        navigate("/login");
+    };
+
     return (
         <div className="flex min-h-screen">
             <ToastContainer />
@@ -24,67 +35,69 @@ const AdminDashboardLayout = () => {
 
                 <nav className="flex-1 px-2 py-4 space-y-2 text-sm">
                     <NavLink
-                        to=""
+                        to="/"
                         end
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
-                                ? 'bg-indigo-500 text-white'
-                                : 'hover:bg-gray-700 text-gray-300'}`
+                                ? "bg-indigo-500 text-white"
+                                : "hover:bg-gray-700 text-gray-300"
+                            }`
                         }
                     >
                         <FaTachometerAlt />
-                        <span className="hidden md:inline">Dashboard</span>
+                        <span className="hidden md:inline">Home</span>
                     </NavLink>
 
                     <NavLink
-                        to="all-users"
+                        to="allusers"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
-                                ? 'bg-indigo-500 text-white'
-                                : 'hover:bg-gray-700 text-gray-300'}`
+                                ? "bg-indigo-500 text-white"
+                                : "hover:bg-gray-700 text-gray-300"
+                            }`
                         }
                     >
                         <FaUsers />
-                        <span className="hidden md:inline">👥 All users</span>
+                        <span className="hidden md:inline">All Users</span>
                     </NavLink>
 
                     <NavLink
-                        to="all-products"
+                        to="allproducts"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
-                                ? 'bg-indigo-500 text-white'
-                                : 'hover:bg-gray-700 text-gray-300'}`
+                                ? "bg-indigo-500 text-white"
+                                : "hover:bg-gray-700 text-gray-300"
+                            }`
                         }
                     >
                         <FaCheckCircle />
-                        <span className="hidden md:inline">📋 All product
-                        </span>
+                        <span className="hidden md:inline">All Products</span>
                     </NavLink>
 
                     <NavLink
-                        to="all-ads"
+                        to="alladvertisements"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
-                                ? 'bg-indigo-500 text-white'
-                                : 'hover:bg-gray-700 text-gray-300'}`
+                                ? "bg-indigo-500 text-white"
+                                : "hover:bg-gray-700 text-gray-300"
+                            }`
                         }
                     >
                         <FaBullhorn />
-                        <span className="hidden md:inline"> 📢 All  Advertisement
-                        </span>
+                        <span className="hidden md:inline">All Advertisements</span>
                     </NavLink>
 
                     <NavLink
                         to="all-orders"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
-                                ? 'bg-indigo-500 text-white'
-                                : 'hover:bg-gray-700 text-gray-300'}`
+                                ? "bg-indigo-500 text-white"
+                                : "hover:bg-gray-700 text-gray-300"
+                            }`
                         }
                     >
                         <FaChartPie />
-                        <span className="hidden md:inline">🛒 All Order
-                        </span>
+                        <span className="hidden md:inline">All Orders</span>
                     </NavLink>
                 </nav>
             </aside>
@@ -93,13 +106,18 @@ const AdminDashboardLayout = () => {
             <div className="flex-1 flex flex-col">
                 {/* Header */}
                 <header className="bg-white border-b px-4 py-3 shadow-sm flex justify-between items-center">
-                    <h2 className="text-lg md:text-xl font-semibold text-gray-700">Admin Dashboard</h2>
-                    <button className="text-sm text-red-500 border px-3 py-1 rounded-md hover:bg-red-50">
+                    <h2 className="text-lg md:text-xl font-semibold text-gray-700">
+                        Admin Dashboard
+                    </h2>
+                    <button
+                        onClick={handleLogout}
+                        className="text-sm text-red-500 border px-3 py-1 rounded-md hover:bg-red-50"
+                    >
                         Logout
                     </button>
                 </header>
 
-                {/* Content */}
+                {/* Main Content */}
                 <main className="flex-1 bg-gray-50 p-4 md:p-6 overflow-y-auto">
                     <Outlet />
                 </main>
@@ -113,4 +131,4 @@ const AdminDashboardLayout = () => {
     );
 };
 
-export default AdminDashboardLayout;
+export default AdminDashboard;

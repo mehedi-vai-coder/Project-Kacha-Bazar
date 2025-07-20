@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import useAxiosSecure from "../../Hooks/UseAxiosSecure";
+import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
+
 
 const AllUsers = () => {
     const [users, setUsers] = useState([]);

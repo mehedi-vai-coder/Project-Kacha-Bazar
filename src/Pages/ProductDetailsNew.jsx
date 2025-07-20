@@ -10,7 +10,6 @@ const ProductDetails = () => {
     const axiosSecure = useAxiosSecure();
     const { user, userRole } = useAuth();
     const [product, setProduct] = useState(null);
-    // const [selectedDate, setSelectedDate] = useState("");
     const [comment, setComment] = useState("");
     const [rating, setRating] = useState(5);
     const [chartData, setChartData] = useState([]);

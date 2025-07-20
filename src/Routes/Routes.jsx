@@ -13,24 +13,25 @@ import MyOrders from "../Pages/MyOrders";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
 import PrivateRoute from "./PrivateRoute";
-import UserDashboard from "../Dashboard/User/UserLayout";
-import PriceTrends from "../Dashboard/User/priceTrends";
-import MyOrderList from "../Dashboard/User/MyOrderList";
-import ManageWatchlist from "../Dashboard/User/ManageWatchlist";
-import VendorDashboard from "../Dashboard/Vendor/VendorLayout"
-import AddProduct from "../Dashboard/Vendor/AddProduct";
-import MyProducts from "../Dashboard/Vendor/MyProducts";
-import AddAdvertisement from "../Dashboard/Vendor/AddAdvertisement";
-import MyAdvertisements from "../Dashboard/Vendor/MyAdvertisements";
 import Products from "../Pages/Products"
-import UpdateProduct from "../Dashboard/Vendor/UpdateProduct";
-import VendorDashboardHome from "../Dashboard/Vendor/VendorDashboardHome";
-import AllUsers from "../Dashboard/Admin/AllUsers ";
-import AllProducts from "../Dashboard/Admin/AllProducts";
-import AllAdvertisements from "../Dashboard/Admin/AllAdvertisements";
-import AllOrders from "../Dashboard/Admin/AllOrders";
-import AdminDashboardLayout from "../Dashboard/Admin/AdminDashboardLayout";
-import ProductDetailsNew from "../Pages/ProductDetailsNew"
+import UserDashboard from "../Pages/Dashboard/User/UserDashboard";
+import PriceTrends from "../Pages/Dashboard/User/PriceTrends";
+import ManageWatchlist from "../Pages/Dashboard/User/ManageWatchlist";
+import MyOrderList from "../Pages/Dashboard/User/MyOrderList";
+import VendorDashboard from "../Pages/Dashboard/Vendor/VendorDashboard";
+import MyProducts from "../Pages/Dashboard/Vendor/MyProducts";
+import AddProduct from "../Pages/Dashboard/Vendor/AddProduct";
+import AddAdvertisement from "../Pages/Dashboard/Vendor/AddAdvertisement";
+import MyAdvertisements from "../Pages/Dashboard/Vendor/MyAdvertisements";
+import AdminDashboard from "../Pages/Dashboard/Admin/AdminDashboard";
+import AllUsers from "../Pages/Dashboard/Admin/AllUsers ";
+import AllAdvertisements from "../Pages/Dashboard/Admin/AllAdvertisements";
+import DashboardRouter from "../Pages/Dashboard/DashboardRouter";
+import AdminAllProducts from "../Pages/Dashboard/Admin/AllProducts";
+import ProductDetailsNew from "../Pages/ProductDetailsNew";
+
+
+
 
 export const router = createBrowserRouter([
     {
@@ -106,70 +107,58 @@ export const router = createBrowserRouter([
     },
     {
         path: "/dashboard",
-        element: <PrivateRoute>
-            <UserDashboard></UserDashboard>
-        </PrivateRoute>,
-        children: [
-            {
-                path: "pricetrends",
-                element: <PriceTrends></PriceTrends>
-            },
-            {
-                path: "orderlist",
-                element: <MyOrderList></MyOrderList>
-            },
-            {
-                path: "watchlist",
-                element: <ManageWatchlist></ManageWatchlist>
-            },
-        ]
-    },
-    {
-        path: "/vendor",
-        element: <PrivateRoute>
-            <VendorDashboard></VendorDashboard>
-        </PrivateRoute>,
-        children: [
-            {
-                index: true,
-                element: <VendorDashboardHome />
-            },
-            {
-                path: "addproduct",
-                element: <AddProduct></AddProduct>
-            },
-            {
-                path: "myproducts",
-                element: <MyProducts></MyProducts>
-            },
-            {
-                path: "addadvertisement",
-                element: <AddAdvertisement></AddAdvertisement>
-            },
-            {
-                path: "myadvertisement",
-                element: <MyAdvertisements></MyAdvertisements>
-            },
-            {
-                path: "update-product/:id",
-                element: <UpdateProduct></UpdateProduct>
-            }
-        ]
-    },
-    {
-        path: "/admin",
         element: (
-            <PrivateRoute role="admin">
-                <AdminDashboardLayout />
+            <PrivateRoute>
+                <DashboardRouter />
+            </PrivateRoute>
+        ),
+    },
+    {
+        path: "/user",
+        element: (
+            <PrivateRoute >
+                <UserDashboard />
             </PrivateRoute>
         ),
         children: [
-            { path: "all-users", element: <AllUsers /> },
-            { path: "all-products", element: <AllProducts /> },
-            { path: "all-ads", element: <AllAdvertisements /> },
-            { path: "all-orders", element: <AllOrders /> },
-        ]
-    }
+            { path: "trends", element: <PriceTrends /> },
+            { path: "watchlist", element: <ManageWatchlist /> },
+            { path: "orders", element: <MyOrderList /> },
+        ],
+    },
 
+    // VENDOR DASHBOARD ROUTES
+    {
+        path: "/vendor",
+        element: (
+            <PrivateRoute>
+                <VendorDashboard />
+            </PrivateRoute>
+        ),
+        children: [
+            { path: "", element: <MyProducts /> },
+            { path: "addproduct", element: <AddProduct /> },
+            { path: "myproducts", element: <MyProducts /> },
+            { path: "addadds", element: <AddAdvertisement /> },
+            { path: "myads", element: <MyAdvertisements /> },
+        ],
+    },
 
+    // ADMIN DASHBOARD ROUTES
+    {
+        path: "/admin",
+        element: (
+            <PrivateRoute>
+                <AdminDashboard />
+            </PrivateRoute>
+        ),
+        children: [
+            { path: "allusers", element: <AllUsers /> },
+            { path: "allproducts", element: <AdminAllProducts /> },
+            { path: "alladvertisements", element: <AllAdvertisements /> },
+        ],
+    },
 ]);
+
+
+

@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import useAxiosSecure from "../../Hooks/UseAxiosSecure";
-import useAuth from "../../Hooks/useAuth";
+
+import useAuth from "../../../Hooks/useAuth";
+import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
+
 
 const MyProducts = () => {
     const { user } = useAuth();
