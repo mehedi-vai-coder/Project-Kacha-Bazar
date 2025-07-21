@@ -6,7 +6,6 @@ import useAxiosSecure from '../../../Hooks/UseAxiosSecure';
 import { loadStripe } from '@stripe/stripe-js';
 
 const stripePromise = loadStripe(import.meta.env.VITE_PAYMENT_KYE);
-// console.log(stripePromise)
 const CheckoutForm = ({ order }) => {
     const stripe = useStripe();
     const elements = useElements();
@@ -41,12 +40,13 @@ const CheckoutForm = ({ order }) => {
             // Step 1: Save payment in DB
             const paymentData = {
                 orderId: order._id,
+                itemName: order.itemName,
+                marketName: order.marketName,
                 email: order.userEmail,
                 amount: order.price,
                 paymentMethod: 'card',
                 transactionId: paymentIntent.id,
-            }
-
+            };
             try {
                 const res = await axiosSecure.post('/payments', paymentData);
 

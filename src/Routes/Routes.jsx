@@ -24,6 +24,7 @@ import AdminAllProducts from "../Pages/Dashboard/Admin/AllProducts";
 import ProductDetailsNew from "../Pages/ProductDetails";
 import UpdateProduct from "../Pages/Dashboard/Vendor/UpdateProduct"
 import StripePayment from "../Pages/Dashboard/User/StripePayment";
+import PaymentHistory from "../Pages/Dashboard/User/PaymentHistory";
 
 
 
@@ -89,6 +90,10 @@ export const router = createBrowserRouter([
             {
                 path: "payment/:id",
                 element: <StripePayment />,
+            },
+            {
+                path: "payment-history",
+                element: <PaymentHistory></PaymentHistory>
             }
         ],
     },

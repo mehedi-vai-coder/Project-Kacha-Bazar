@@ -4,17 +4,21 @@ import {
     FaChartBar,
     FaClipboardList,
     FaHome,
-    FaHeart
+    FaHeart,
+    FaHistory
 } from 'react-icons/fa';
 import { BiLogOut } from 'react-icons/bi';
 import useAuth from '../../../Hooks/useAuth';
+
 
 const sidebarLinks = [
     { name: 'Home', path: '/', icon: <FaHome /> },
     { name: 'Price Trends', path: 'trends', icon: <FaChartBar /> },
     { name: 'My Orders', path: 'orders', icon: <FaClipboardList /> },
     { name: 'Watchlist', path: 'watchlist', icon: <FaHeart /> },
+    { name: 'PaymentHistory', path: 'payment-history', icon: <FaHistory /> },
 ];
+
 
 const UserDashboard = () => {
     const { user, userRole, logOut } = useAuth();
