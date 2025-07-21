@@ -23,6 +23,7 @@ import DashboardRouter from "../Pages/Dashboard/DashboardRouter";
 import AdminAllProducts from "../Pages/Dashboard/Admin/AllProducts";
 import ProductDetailsNew from "../Pages/ProductDetails";
 import UpdateProduct from "../Pages/Dashboard/Vendor/UpdateProduct"
+import StripePayment from "../Pages/Dashboard/User/StripePayment";
 
 
 
@@ -85,6 +86,10 @@ export const router = createBrowserRouter([
             { path: "trends", element: <PriceTrends /> },
             { path: "watchlist", element: <ManageWatchlist /> },
             { path: "orders", element: <MyOrderList /> },
+            {
+                path: "payment/:id",
+                element: <StripePayment />,
+            }
         ],
     },
 

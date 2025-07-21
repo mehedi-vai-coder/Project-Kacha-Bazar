@@ -187,12 +187,12 @@ const ProductDetails = () => {
             )}
 
             {/* Buy Button */}
-            <button
+            {role === "user" && <button
                 className="btn btn-sm btn-primary ml-3"
                 onClick={handleBuyNow}
             >
                 🛒 Buy Now
-            </button>
+            </button>}
             <div className="mt-6">
                 <h3 className="text-lg font-bold">🗣️ Reviews & Comments</h3>
                 {reviews.length === 0 ? (

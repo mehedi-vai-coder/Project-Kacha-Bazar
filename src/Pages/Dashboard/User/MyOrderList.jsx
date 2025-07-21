@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { toast } from "react-toastify";
 import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
 import useAuth from "../../../Hooks/useAuth";
 import Swal from "sweetalert2";
+import { useNavigate } from "react-router-dom";
 
 const MyOrders = () => {
     const axiosSecure = useAxiosSecure();
     const { user } = useAuth();
+    const navigate = useNavigate();
     const [orders, setOrders] = useState([]);
-    const [selectedOrderId, setSelectedOrderId] = useState(null);
 
     useEffect(() => {
         if (user?.email) {
@@ -19,18 +19,6 @@ const MyOrders = () => {
     const fetchOrders = async () => {
         const res = await axiosSecure.get(`/orders?userEmail=${user.email}`);
         setOrders(res.data);
-    };
-
-    const handlePayment = async (id) => {
-        try {
-            const res = await axiosSecure.patch(`/orders/${id}/pay`);
-            if (res.data.modifiedCount > 0) {
-                toast.success("💳 Payment successful!");
-                fetchOrders();
-            }
-        } catch {
-            toast.error("❌ Payment failed");
-        }
     };
 
     const handleCancel = (orderId) => {
@@ -53,6 +41,31 @@ const MyOrders = () => {
                 } catch {
                     Swal.fire("Failed!", "Something went wrong.", "error");
                 }
+            }
+        });
+    };
+
+    const handlePayment = (order) => {
+        Swal.fire({
+            title: 'Confirm Your Payment',
+            html: `
+            <div style="text-align:left">
+                <p><b>Item:</b> ${order.itemName}</p>
+                <p><b>Market:</b> ${order.marketName}</p>
+                <p><b>Price:</b> ৳${order.price}</p>
+                <p><b>Status:</b> ${order.status}</p>
+            </div>
+        `,
+            icon: 'info',
+            showCancelButton: true,
+            confirmButtonText: 'Proceed to Pay',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: '#22c55e',
+            cancelButtonColor: '#ef4444',
+            backdrop: true,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                navigate(`/user/payment/${order._id}`);
             }
         });
     };
@@ -83,46 +96,24 @@ const MyOrders = () => {
                                     {order.status !== "paid" && (
                                         <button
                                             className="btn btn-sm btn-success"
-                                            onClick={() => handlePayment(order._id)}
+                                            onClick={() => handlePayment(order)}
                                         >
                                             Pay Now
                                         </button>
                                     )}
-                                    <button
-                                        className="btn btn-sm btn-error"
-                                        onClick={() => handleCancel(order._id)}
-                                    >
-                                        Cancel
-                                    </button>
+                                    {order.status !== "paid" && (
+                                        <button
+                                            className="btn btn-sm btn-error"
+                                            onClick={() => handleCancel(order._id)}
+                                        >
+                                            Cancel
+                                        </button>
+                                    )}
                                 </div>
                             </div>
                         </li>
                     ))}
                 </ul>
-            )}
-
-            {/* Cancel Confirmation Modal */}
-            {selectedOrderId && (
-                <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-                    <div className="bg-white p-6 rounded-lg w-[90%] md:w-[400px] shadow-xl">
-                        <h3 className="text-lg font-bold mb-4 text-red-600">Cancel Order?</h3>
-                        <p className="mb-4 text-sm">Are you sure you want to cancel this order? This action cannot be undone.</p>
-                        <div className="flex justify-end space-x-3">
-                            <button
-                                className="btn btn-sm btn-secondary"
-                                onClick={() => setSelectedOrderId(null)}
-                            >
-                                Close
-                            </button>
-                            <button
-                                className="btn btn-sm btn-error"
-                                onClick={handleCancel}
-                            >
-                                Confirm Cancel
-                            </button>
-                        </div>
-                    </div>
-                </div>
             )}
         </div>
     );

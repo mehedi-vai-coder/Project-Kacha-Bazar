@@ -3,13 +3,40 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png';
 import { assets } from '../assets/assets';
 import useAuth from '../Hooks/useAuth';
+import useAxiosSecure from '../Hooks/UseAxiosSecure';
 
 const Navbar = () => {
     const [open, setOpen] = useState(false);
     const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-    const { user, logOut, setSearchQuery, getCartCount } = useAuth();
+    const { user, logOut } = useAuth();
     const navigate = useNavigate();
     const profileRef = useRef(null);
+    const axiosSecure = useAxiosSecure();
+    const [allProducts, setAllProducts] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
+    const [suggestions, setSuggestions] = useState([]);
+
+
+    useEffect(() => {
+        axiosSecure.get("/products") // Or useAxiosSecure if needed
+            .then((res) => {
+                const approved = res.data.filter(p => p.status === "approved");
+                setAllProducts(approved);
+            });
+    }, []);
+
+
+    useEffect(() => {
+        if (searchTerm.trim() === "") {
+            setSuggestions([]);
+            return;
+        }
+        const filtered = allProducts.filter(p =>
+            p.itemName.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        setSuggestions(filtered.slice(0, 5)); // limit to 5 suggestions
+    }, [searchTerm, allProducts]);
+
 
     const logout = async () => {
         logOut();
@@ -45,14 +72,31 @@ const Navbar = () => {
                 {user && <NavLink to='/dashboard'>Dashboard</NavLink>}
 
                 {/* Search */}
-                <div className="hidden lg:flex items-center text-sm gap-2 border border-gray-300 px-3 rounded-full">
+                <div className="relative w-60">
                     <input
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="py-1.5 w-full bg-transparent outline-none placeholder-gray-500"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="py-1.5 px-3 w-full border rounded-full text-sm outline-none"
                         type="text"
                         placeholder="Search products"
                     />
-                    <img src={assets.search_icon} alt="search" className='w-4 h-4' />
+                    {suggestions.length > 0 && (
+                        <ul className="absolute top-full left-0 w-full bg-white shadow-md rounded mt-1 z-50 text-sm">
+                            {suggestions.map(product => (
+                                <li
+                                    key={product._id}
+                                    className="p-2 hover:bg-gray-100 cursor-pointer"
+                                    onClick={() => {
+                                        navigate(`/details/${product._id}`);
+                                        setSuggestions([]);
+                                        setSearchTerm("");
+                                    }}
+                                >
+                                    {product.itemName}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
 
                 {/* Auth Buttons */}
