@@ -5,7 +5,7 @@ import { assets } from "../assets/assets";
 
 const MainBanner = () => {
     return (
-        <div className="relative w-full">
+        <div className="relative w-full mt-20">
             {/* Background images */}
             <img
                 // "https://i.ibb.co/qFs5wpSL/main-banner-bg.png"

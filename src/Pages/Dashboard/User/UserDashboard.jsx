@@ -1,90 +1,106 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import {
     FaChartBar,
     FaClipboardList,
     FaHome,
     FaHeart,
-    FaHistory
+    FaHistory,
+    FaBars
 } from 'react-icons/fa';
 import { BiLogOut } from 'react-icons/bi';
 import useAuth from '../../../Hooks/useAuth';
-
 
 const sidebarLinks = [
     { name: 'Home', path: '/', icon: <FaHome /> },
     { name: 'Price Trends', path: 'trends', icon: <FaChartBar /> },
     { name: 'My Orders', path: 'orders', icon: <FaClipboardList /> },
     { name: 'Watchlist', path: 'watchlist', icon: <FaHeart /> },
-    { name: 'PaymentHistory', path: 'payment-history', icon: <FaHistory /> },
+    { name: 'Payment History', path: 'payment-history', icon: <FaHistory /> },
 ];
-
 
 const UserDashboard = () => {
     const { user, userRole, logOut } = useAuth();
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     const capitalizeRole = (role) =>
         role ? role.charAt(0).toUpperCase() + role.slice(1) : 'User';
 
     return (
-        <div className="flex min-h-screen bg-gradient-to-br from-indigo-50 via-white to-indigo-100">
+        <div className="min-h-screen flex bg-gray-50">
             {/* Sidebar */}
-            <aside className="w-16 md:w-64 bg-white border-r shadow-sm flex flex-col">
-                <div className="hidden md:flex justify-center items-center p-4 border-b bg-indigo-100 text-indigo-700 font-bold text-lg">
-                    {capitalizeRole(userRole)} Panel
+            <div
+                className={`fixed inset-y-0 left-0 z-40 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+                    }`}
+            >
+                <div className="flex justify-between items-center px-4 py-3 border-b bg-indigo-600 text-white font-semibold">
+                    <span>{capitalizeRole(userRole)} Panel</span>
+                    <button
+                        className="md:hidden"
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        ✕
+                    </button>
                 </div>
-
-                <nav className="flex-1 px-2 py-4">
+                <nav className="flex flex-col p-4 space-y-2">
                     {sidebarLinks.map((link, idx) => (
                         <NavLink
                             key={idx}
                             to={link.path}
+                            onClick={() => setSidebarOpen(false)}
                             className={({ isActive }) =>
-                                `flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition-all duration-200 ${isActive
-                                    ? 'bg-indigo-200 text-indigo-700 font-semibold shadow'
-                                    : 'hover:bg-indigo-50 text-gray-700'
+                                `flex items-center gap-3 px-4 py-2 rounded-md transition ${isActive
+                                    ? 'bg-indigo-100 text-indigo-700 font-semibold'
+                                    : 'text-gray-700 hover:bg-gray-100'
                                 }`
                             }
                         >
                             <span className="text-lg">{link.icon}</span>
-                            <span className="hidden md:inline">{link.name}</span>
+                            <span>{link.name}</span>
                         </NavLink>
                     ))}
                 </nav>
-
-                <div className="p-4 border-t bg-gray-50">
+                <div className="mt-auto p-4 border-t">
                     <button
                         onClick={logOut}
-                        className="flex items-center gap-3 text-red-600 hover:bg-red-100 w-full px-3 py-2 rounded-lg transition text-sm"
+                        className="flex items-center gap-3 text-red-600 hover:bg-red-100 w-full px-3 py-2 rounded-md transition"
                     >
                         <BiLogOut className="text-lg" />
-                        <span className="hidden md:inline">Logout</span>
+                        <span>Logout</span>
                     </button>
                 </div>
-            </aside>
+            </div>
 
-            {/* Main Content */}
-            <div className="flex-1 flex flex-col">
+            {/* Main content */}
+            <div className="flex flex-col flex-1 md:ml-64 min-h-screen">
                 {/* Header */}
-                <header className="bg-white border-b px-4 md:px-8 py-4 flex justify-between items-center shadow-sm">
-                    <h1 className="text-xl font-bold text-gray-800">
-                        {capitalizeRole(userRole)} Dashboard
-                    </h1>
+                <header className="bg-white shadow-sm px-4 md:px-8 py-4 flex items-center justify-between border-b">
+                    <div className="flex items-center gap-3">
+                        <button
+                            onClick={() => setSidebarOpen(true)}
+                            className="md:hidden text-indigo-600"
+                        >
+                            <FaBars size={22} />
+                        </button>
+                        <h1 className="text-lg md:text-xl font-semibold text-gray-800">
+                            {capitalizeRole(userRole)} Dashboard
+                        </h1>
+                    </div>
                     <div className="text-sm text-gray-600">
                         Welcome,{' '}
-                        <span className="font-semibold text-indigo-600">
+                        <span className="font-medium text-indigo-600">
                             {user?.displayName || 'User'}
                         </span>
                     </div>
                 </header>
 
-                {/* Main Body */}
-                <main className="flex-1 p-4 md:p-6 overflow-y-auto">
+                {/* Body */}
+                <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
                     <Outlet />
                 </main>
 
                 {/* Footer */}
-                <footer className="text-center text-xs text-gray-400 py-3 border-t bg-white">
+                <footer className="bg-white border-t py-3 text-center text-xs text-gray-400">
                     &copy; 2025 Mehedi Hasan — All rights reserved.
                 </footer>
             </div>

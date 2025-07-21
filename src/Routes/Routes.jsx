@@ -26,6 +26,7 @@ import UpdateProduct from "../Pages/Dashboard/Vendor/UpdateProduct"
 import StripePayment from "../Pages/Dashboard/User/StripePayment";
 import PaymentHistory from "../Pages/Dashboard/User/PaymentHistory";
 import AllOrders from "../Pages/Dashboard/Admin/AllOrders";
+import UserDashboardHome from "../Pages/Dashboard/User/UserDashboardHome";
 
 
 
@@ -85,6 +86,7 @@ export const router = createBrowserRouter([
             </PrivateRoute>
         ),
         children: [
+            { path: "", element: <UserDashboardHome /> },
             { path: "trends", element: <PriceTrends /> },
             { path: "watchlist", element: <ManageWatchlist /> },
             { path: "orders", element: <MyOrderList /> },
@@ -108,7 +110,6 @@ export const router = createBrowserRouter([
             </PrivateRoute>
         ),
         children: [
-            { path: "", element: <MyProducts /> },
             { path: "addproduct", element: <AddProduct /> },
             { path: "myproducts", element: <MyProducts /> },
             { path: "addadds", element: <AddAdvertisement /> },

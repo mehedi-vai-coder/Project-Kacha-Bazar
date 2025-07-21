@@ -72,7 +72,7 @@ const ContactSection = () => {
     };
 
     return (
-        <section className="max-w-7xl mx-auto px-6 py-12 bg-gray-50 rounded-lg shadow-lg flex flex-col md:flex-row gap-10">
+        <section className="max-w-7xl mx-auto px-6 py-12 bg-gray-50 rounded-lg shadow-lg flex flex-col md:flex-row gap-10 mt-20">
             {/* Left Side - Contact Info Cards */}
             <div className="md:w-1/2 grid grid-cols-2 gap-6">
                 <InfoCard

@@ -16,15 +16,13 @@ const Navbar = () => {
     const [searchTerm, setSearchTerm] = useState("");
     const [suggestions, setSuggestions] = useState([]);
 
-
     useEffect(() => {
-        axiosSecure.get("/products") // Or useAxiosSecure if needed
+        axiosSecure.get("/products")
             .then((res) => {
                 const approved = res.data.filter(p => p.status === "approved");
                 setAllProducts(approved);
             });
-    }, []);
-
+    }, [axiosSecure]);
 
     useEffect(() => {
         if (searchTerm.trim() === "") {
@@ -34,17 +32,15 @@ const Navbar = () => {
         const filtered = allProducts.filter(p =>
             p.itemName.toLowerCase().includes(searchTerm.toLowerCase())
         );
-        setSuggestions(filtered.slice(0, 5)); // limit to 5 suggestions
+        setSuggestions(filtered.slice(0, 5));
     }, [searchTerm, allProducts]);
 
-
-    const logout = async () => {
+    const logout = () => {
         logOut();
         setProfileMenuOpen(false);
         navigate('/');
     };
 
-    // Close profile menu on outside click
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (profileRef.current && !profileRef.current.contains(event.target)) {
@@ -56,96 +52,108 @@ const Navbar = () => {
     }, []);
 
     return (
-        <nav className="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative transition-all">
+        <nav className="bg-white border-b shadow-sm fixed w-full top-0 z-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3 flex justify-between items-center ">
+                {/* Logo */}
+                <NavLink to="/" onClick={() => setOpen(false)}>
+                    <img src={logo} alt="Logo" className="h-9" />
+                </NavLink>
 
-            {/* Logo */}
-            <NavLink to='/' onClick={() => setOpen(false)}>
-                <img className='h-9' src={logo} alt="Logo" />
-            </NavLink>
+                {/* Desktop Menu */}
+                <div className="hidden md:flex items-center gap-6">
+                    <NavLink to="/" className="hover:text-primary transition">Home</NavLink>
+                    <NavLink to="/products" className="hover:text-primary transition">All Products</NavLink>
+                    <NavLink to="/contact" className="hover:text-primary transition">Contact</NavLink>
+                    <NavLink to="/about" className="hover:text-primary transition">About</NavLink>
+                    {user && <NavLink to="/dashboard" className="hover:text-primary transition">Dashboard</NavLink>}
 
-            {/* Desktop Menu */}
-            <div className="hidden sm:flex items-center gap-8">
-                <NavLink to='/'>Home</NavLink>
-                <NavLink to='/products'>All Products</NavLink>
-                <NavLink to='/contact'>Contact</NavLink>
-                <NavLink to='/about'>About</NavLink>
-                {user && <NavLink to='/dashboard'>Dashboard</NavLink>}
-
-                {/* Search */}
-                <div className="relative w-60">
-                    <input
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="py-1.5 px-3 w-full border rounded-full text-sm outline-none"
-                        type="text"
-                        placeholder="Search products"
-                    />
-                    {suggestions.length > 0 && (
-                        <ul className="absolute top-full left-0 w-full bg-white shadow-md rounded mt-1 z-50 text-sm">
-                            {suggestions.map(product => (
-                                <li
-                                    key={product._id}
-                                    className="p-2 hover:bg-gray-100 cursor-pointer"
-                                    onClick={() => {
-                                        navigate(`/details/${product._id}`);
-                                        setSuggestions([]);
-                                        setSearchTerm("");
-                                    }}
-                                >
-                                    {product.itemName}
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </div>
-
-                {/* Auth Buttons */}
-                {!user ? (
-                    <button onClick={() => navigate('/login')} className="px-8 py-2 bg-primary hover:bg-primary-dull transition text-white rounded-full">
-                        Login
-                    </button>
-                ) : (
-                    <div className='relative' ref={profileRef}>
-                        <button onClick={() => setProfileMenuOpen(prev => !prev)}>
-                            <img
-                                src={user?.photoURL || assets.profile_icon}
-                                alt="profile"
-                                className='w-10 h-10 rounded-full object-cover border cursor-pointer'
-                            />
-                        </button>
-                        {profileMenuOpen && (
-                            <ul className='absolute top-12 right-0 bg-white shadow border border-gray-200 py-2.5 w-36 rounded-md text-sm z-40'>
-                                <li onClick={logout} className='p-2 px-4 hover:bg-primary/10 cursor-pointer'>Logout</li>
+                    {/* Search */}
+                    <div className="relative w-64">
+                        <input
+                            type="text"
+                            placeholder="Search products"
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                            className="w-full py-2 px-4 rounded-full border outline-none text-sm"
+                        />
+                        {suggestions.length > 0 && (
+                            <ul className="absolute top-full left-0 w-full bg-white shadow rounded mt-1 z-50 text-sm">
+                                {suggestions.map(product => (
+                                    <li
+                                        key={product._id}
+                                        className="p-2 hover:bg-gray-100 cursor-pointer"
+                                        onClick={() => {
+                                            navigate(`/details/${product._id}`);
+                                            setSuggestions([]);
+                                            setSearchTerm("");
+                                        }}
+                                    >
+                                        {product.itemName}
+                                    </li>
+                                ))}
                             </ul>
                         )}
                     </div>
-                )}
-            </div>
 
-            {/* Mobile Nav Start */}
-            <div className='flex items-center gap-6 sm:hidden'>
-                <button onClick={() => setOpen(!open)} aria-label="Menu">
-                    <img src={assets.menu_icon} alt="Menu" />
+                    {!user ? (
+                        <button
+                            onClick={() => navigate('/login')}
+                            className="bg-primary hover:bg-primary/90 text-white rounded-full px-5 py-2 text-sm transition"
+                        >
+                            Login
+                        </button>
+                    ) : (
+                        <div className="relative" ref={profileRef}>
+                            <button onClick={() => setProfileMenuOpen(prev => !prev)}>
+                                <img
+                                    src={user?.photoURL || assets.profile_icon}
+                                    alt="profile"
+                                    className="w-10 h-10 rounded-full object-cover border cursor-pointer"
+                                />
+                            </button>
+                            {profileMenuOpen && (
+                                <ul className="absolute top-12 right-0 bg-white border shadow rounded-md w-40 py-2 text-sm z-40 animate-fadeIn">
+                                    <li
+                                        onClick={logout}
+                                        className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+                                    >
+                                        Logout
+                                    </li>
+                                </ul>
+                            )}
+                        </div>
+                    )}
+                </div>
+
+                {/* Mobile Menu Button */}
+                <button onClick={() => setOpen(!open)} className="md:hidden">
+                    <img src={assets.menu_icon} alt="Menu" className="w-6 h-6" />
                 </button>
             </div>
 
             {/* Mobile Menu */}
             {open && (
-                <div className="absolute top-[60px] left-0 w-full bg-white shadow-md py-4 flex-col items-start gap-2 px-5 text-sm md:hidden z-50">
-                    <NavLink onClick={() => setOpen(false)} to='/'>Home</NavLink>
-                    <NavLink onClick={() => setOpen(false)} to='/products'>All Products</NavLink>
-                    <NavLink onClick={() => setOpen(false)} to='/contact'>Contact</NavLink>
+                <div className="md:hidden bg-white border-t shadow-sm px-5 py-4 space-y-2 text-sm animate-slideDown">
+                    <NavLink onClick={() => setOpen(false)} to="/" className="block">Home</NavLink>
+                    <NavLink onClick={() => setOpen(false)} to="/products" className="block">All Products</NavLink>
+                    <NavLink onClick={() => setOpen(false)} to="/contact" className="block">Contact</NavLink>
+                    <NavLink onClick={() => setOpen(false)} to="/about" className="block">About</NavLink>
+                    {user && (
+                        <NavLink onClick={() => setOpen(false)} to="/dashboard" className="block">
+                            Dashboard
+                        </NavLink>
+                    )}
                     {!user ? (
                         <button
                             onClick={() => { navigate('/login'); setOpen(false); }}
-                            className="px-6 py-2 mt-2 bg-primary hover:bg-primary-dull transition text-white rounded-full text-sm"
+                            className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-2 mt-2"
                         >
                             Login
                         </button>
                     ) : (
                         <button
                             onClick={() => { logout(); setOpen(false); }}
-                            className="px-6 py-2 mt-2 bg-primary hover:bg-primary-dull transition text-white rounded-full text-sm"
+                            className="w-full bg-primary hover:bg-primary/90 text-white rounded-full py-2 mt-2"
                         >
                             Logout
                         </button>

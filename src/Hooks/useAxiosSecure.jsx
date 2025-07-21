@@ -1,29 +1,34 @@
-import axios from 'axios';
-import { useEffect } from 'react';
-import useAuth from './useAuth';
+// useAxiosSecure.js
+import axios from "axios";
+import { useEffect } from "react";
+import useAuth from "./useAuth";
+import { getIdToken } from "firebase/auth";
 
 const axiosSecure = axios.create({
-    baseURL: `http://localhost:3000`
+    baseURL: `http://localhost:3000`, // or your production URL
 });
 
 const useAxiosSecure = () => {
     const { user } = useAuth();
 
     useEffect(() => {
-        const interceptor = axiosSecure.interceptors.request.use(config => {
-            if (user && user.accessToken) {
-                config.headers.Authorization = `Bearer ${user.accessToken}`;
-            }
-            return config;
-        }, error => {
-            return Promise.reject(error);
-        });
+        const requestInterceptor = axiosSecure.interceptors.request.use(
+            async (config) => {
+                if (user) {
+                    const token = await getIdToken(user); // ✅ Get token from Firebase Auth
+                    if (token) {
+                        config.headers.Authorization = `Bearer ${token}`;
+                    }
+                }
+                return config;
+            },
+            (error) => Promise.reject(error)
+        );
 
-        // Cleanup on unmount to prevent duplicates
         return () => {
-            axiosSecure.interceptors.request.eject(interceptor);
+            axiosSecure.interceptors.request.eject(requestInterceptor);
         };
-    }, [user]); // re-run if user changes
+    }, [user]);
 
     return axiosSecure;
 };

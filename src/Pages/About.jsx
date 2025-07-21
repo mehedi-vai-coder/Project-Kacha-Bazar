@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 const About = () => {
     return (
         <section className="bg-white dark:bg-gray-950 py-16 px-6 md:px-10">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10 lg:mt-20 mt-20">
 
                 {/* Left: Image */}
                 <motion.div
