@@ -55,12 +55,12 @@ const Navbar = () => {
         <nav className="bg-white border-b shadow-sm fixed w-full top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-5 py-3 flex justify-between items-center ">
                 {/* Logo */}
-                <NavLink to="/" onClick={() => setOpen(false)}>
+                <button>
                     <div className='flex items-center gap-2'>
                         <img src={logo} alt="Logo" className="h-9" />
-
+                        <p className='text-xl lg:text-2xl font-bold'>Local Market</p>
                     </div>
-                </NavLink>
+                </button>
 
                 {/* Desktop Menu */}
                 <div className="hidden md:flex items-center gap-6">
