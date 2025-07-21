@@ -41,7 +41,7 @@ const UpdateProduct = () => {
     if (!formData) return <div className="text-center py-10">Loading...</div>;
 
     return (
-        <div className="max-w-3xl mx-auto p-4">
+        <div className="max-w-3xl mx-auto p-4 mt-20">
             <h2 className="text-2xl font-bold mb-6">✏️ Update Product</h2>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <input

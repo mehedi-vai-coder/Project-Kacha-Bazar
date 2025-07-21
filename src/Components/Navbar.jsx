@@ -53,10 +53,13 @@ const Navbar = () => {
 
     return (
         <nav className="bg-white border-b shadow-sm fixed w-full top-0 z-50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-3 flex justify-between items-center ">
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-5 py-3 flex justify-between items-center ">
                 {/* Logo */}
                 <NavLink to="/" onClick={() => setOpen(false)}>
-                    <img src={logo} alt="Logo" className="h-9" />
+                    <div className='flex items-center gap-2'>
+                        <img src={logo} alt="Logo" className="h-9" />
+
+                    </div>
                 </NavLink>
 
                 {/* Desktop Menu */}

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
 
@@ -9,7 +8,6 @@ const AllAdvertisements = () => {
     const [editingAd, setEditingAd] = useState(null);
     const [deletingAdId, setDeletingAdId] = useState(null);
 
-    // Load all ads
     const fetchAds = async () => {
         try {
             const res = await axiosSecure.get("/advertisements");
@@ -23,13 +21,12 @@ const AllAdvertisements = () => {
         fetchAds();
     }, []);
 
-    // Handle delete
     const handleDelete = async () => {
         try {
             const res = await axiosSecure.delete(`/advertisements/${deletingAdId}`);
             if (res.data.deletedCount > 0) {
                 toast.success("🗑️ Advertisement deleted");
-                setAds((prev) => prev.filter((ad) => ad._id !== deletingAdId));
+                setAds(prev => prev.filter(ad => ad._id !== deletingAdId));
                 setDeletingAdId(null);
             }
         } catch {
@@ -37,7 +34,6 @@ const AllAdvertisements = () => {
         }
     };
 
-    // Handle update submit
     const handleUpdate = async (e) => {
         e.preventDefault();
         const { _id, ...updatedAd } = editingAd;
@@ -51,7 +47,6 @@ const AllAdvertisements = () => {
         }
     };
 
-    // Handle status change
     const handleStatusChange = async (id, newStatus) => {
         try {
             await axiosSecure.patch(`/advertisements/${id}`, { status: newStatus });
@@ -63,10 +58,43 @@ const AllAdvertisements = () => {
     };
 
     return (
-        <div className="max-w-6xl mx-auto p-4">
-            <h2 className="text-2xl font-bold mb-6">🛠️ All Advertisements (Admin)</h2>
+        <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+            <h2 className="text-2xl font-bold mb-6 text-center sm:text-left">🛠️ All Advertisements (Admin)</h2>
 
-            <div className="overflow-x-auto">
+            {/* Mobile Card Layout */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 sm:hidden">
+                {ads.map(ad => (
+                    <div key={ad._id} className="bg-white rounded-lg shadow p-4 hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <h3 className="font-semibold text-lg">{ad.title}</h3>
+                            <p className="text-sm text-gray-600 mb-1">{ad.description}</p>
+                            <p className="text-xs text-gray-500">Vendor: {ad.vendorEmail}</p>
+                            <select
+                                value={ad.status}
+                                onChange={(e) => handleStatusChange(ad._id, e.target.value)}
+                                className="select select-bordered select-sm mt-2 w-full"
+                            >
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div className="flex flex-wrap gap-2 mt-4">
+                            <button
+                                onClick={() => setEditingAd(ad)}
+                                className="btn btn-xs btn-info text-white"
+                            >Update</button>
+                            <button
+                                onClick={() => setDeletingAdId(ad._id)}
+                                className="btn btn-xs btn-error text-white"
+                            >Delete</button>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            {/* Table Layout for larger screens */}
+            <div className="hidden sm:block overflow-x-auto">
                 <table className="table w-full">
                     <thead>
                         <tr className="bg-base-200 text-sm">
@@ -78,7 +106,7 @@ const AllAdvertisements = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {ads.map((ad) => (
+                        {ads.map(ad => (
                             <tr key={ad._id}>
                                 <td>{ad.title}</td>
                                 <td>{ad.description}</td>
@@ -94,19 +122,15 @@ const AllAdvertisements = () => {
                                         <option value="rejected">Rejected</option>
                                     </select>
                                 </td>
-                                <td className="flex gap-2 justify-center">
+                                <td className="flex flex-wrap gap-1 justify-center">
                                     <button
                                         onClick={() => setEditingAd(ad)}
-                                        className="btn btn-sm btn-info text-white"
-                                    >
-                                        Update
-                                    </button>
+                                        className="btn btn-xs btn-info text-white"
+                                    >Update</button>
                                     <button
                                         onClick={() => setDeletingAdId(ad._id)}
-                                        className="btn btn-sm btn-error text-white"
-                                    >
-                                        Delete
-                                    </button>
+                                        className="btn btn-xs btn-error text-white"
+                                    >Delete</button>
                                 </td>
                             </tr>
                         ))}
@@ -116,46 +140,36 @@ const AllAdvertisements = () => {
 
             {/* Update Modal */}
             {editingAd && (
-                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
-                    <div className="bg-white p-6 rounded-lg max-w-md w-full shadow-xl">
-                        <h3 className="text-lg font-semibold mb-4">📝 Update Advertisement</h3>
+                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto">
+                    <div className="bg-white p-6 rounded-lg max-w-md w-full shadow-xl space-y-3">
+                        <h3 className="text-lg font-semibold mb-2">📝 Update Advertisement</h3>
                         <form onSubmit={handleUpdate} className="space-y-3">
                             <input
                                 name="title"
                                 value={editingAd.title}
-                                onChange={(e) =>
-                                    setEditingAd({ ...editingAd, title: e.target.value })
-                                }
+                                onChange={(e) => setEditingAd({ ...editingAd, title: e.target.value })}
                                 className="input input-bordered w-full"
                                 required
                             />
                             <textarea
                                 name="description"
                                 value={editingAd.description}
-                                onChange={(e) =>
-                                    setEditingAd({ ...editingAd, description: e.target.value })
-                                }
+                                onChange={(e) => setEditingAd({ ...editingAd, description: e.target.value })}
                                 className="textarea textarea-bordered w-full"
                                 required
                             />
                             <input
                                 name="imageUrl"
                                 value={editingAd.imageUrl}
-                                onChange={(e) =>
-                                    setEditingAd({ ...editingAd, imageUrl: e.target.value })
-                                }
+                                onChange={(e) => setEditingAd({ ...editingAd, imageUrl: e.target.value })}
                                 className="input input-bordered w-full"
                                 required
                             />
                             <div className="flex justify-end gap-2 pt-2">
-                                <button
-                                    onClick={() => setEditingAd(null)}
-                                    type="button"
-                                    className="btn"
-                                >
+                                <button onClick={() => setEditingAd(null)} type="button" className="btn btn-sm">
                                     Cancel
                                 </button>
-                                <button type="submit" className="btn btn-primary">
+                                <button type="submit" className="btn btn-sm btn-primary">
                                     Save
                                 </button>
                             </div>
@@ -166,17 +180,13 @@ const AllAdvertisements = () => {
 
             {/* Delete Confirmation Modal */}
             {deletingAdId && (
-                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+                <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
                     <div className="bg-white p-6 rounded-xl shadow-lg max-w-sm w-full space-y-4">
                         <h3 className="text-lg font-semibold">❗ Confirm Deletion</h3>
                         <p>Are you sure you want to delete this ad?</p>
                         <div className="flex justify-end gap-2">
-                            <button onClick={() => setDeletingAdId(null)} className="btn">
-                                Cancel
-                            </button>
-                            <button onClick={handleDelete} className="btn btn-error text-white">
-                                Delete
-                            </button>
+                            <button onClick={() => setDeletingAdId(null)} className="btn btn-sm">Cancel</button>
+                            <button onClick={handleDelete} className="btn btn-sm btn-error text-white">Delete</button>
                         </div>
                     </div>
                 </div>

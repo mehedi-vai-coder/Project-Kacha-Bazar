@@ -7,7 +7,7 @@ import { ToastContainer } from 'react-toastify';
 
 const Home = () => {
     return (
-        <div className='mt-10'>
+        <div className='mt-10 max-w-8xl mx-auto'>
             <ToastContainer position="top-center" autoClose={3000} />
             <MainBanner></MainBanner>
             <ProductSection></ProductSection>

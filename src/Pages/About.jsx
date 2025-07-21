@@ -14,7 +14,7 @@ const About = () => {
                     className="w-full"
                 >
                     <img
-                        src="https://cdn.prod.website-files.com/610bede8715eba650a9f7a4d/615327829b5e400e08d8c1a9_Angle%20View%20Local%20Market%20Bryson%20City.jpeg" // 📌 Replace with your image path
+                        src="https://cdn.prod.website-files.com/610bede8715eba650a9f7a4d/615327829b5e400e08d8c1a9_Angle%20View%20Local%20Market%20Bryson%20City.jpeg"
                         alt="About Illustration"
                         className="rounded-2xl shadow-xl"
                     />
