@@ -88,7 +88,7 @@ const AdminDashboard = () => {
                     </NavLink>
 
                     <NavLink
-                        to="all-orders"
+                        to="allorders"
                         className={({ isActive }) =>
                             `flex items-center gap-3 px-4 py-3 rounded-lg ${isActive
                                 ? "bg-indigo-500 text-white"

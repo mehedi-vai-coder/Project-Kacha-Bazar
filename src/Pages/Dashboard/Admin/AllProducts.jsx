@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from "react";
 
-// import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
 
 const AdminAllProducts = () => {
     const axiosSecure = useAxiosSecure();
-    // const navigate = useNavigate();
     const [allProducts, setAllProducts] = useState([]);
     const [deletingId, setDeletingId] = useState(null);
-    const [editingProduct, setEditingProduct] = useState(null); // product to update
-    const [updatedProduct, setUpdatedProduct] = useState({}); // editable state
+    const [editingProduct, setEditingProduct] = useState(null);
+    const [updatedProduct, setUpdatedProduct] = useState({});
 
     // Fetch all products
     useEffect(() => {

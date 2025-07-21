@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../../Hooks/UseAxiosSecure";
+import Swal from "sweetalert2";
 
 
 const AllUsers = () => {
@@ -26,6 +27,32 @@ const AllUsers = () => {
             }
         } catch (error) {
             toast.error("Something went wrong while updating role.", error);
+        }
+    };
+
+    const handleDeleteUser = async (userId) => {
+        const result = await Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Yes, delete it!"
+        });
+
+        if (result.isConfirmed) {
+            try {
+                const res = await axiosSecure.delete(`/users/${userId}`);
+                if (res.data.deletedCount > 0) {
+                    Swal.fire("Deleted!", "User has been deleted.", "success");
+                    setUsers(users.filter((u) => u._id !== userId));
+                } else {
+                    Swal.fire("Failed!", "Could not delete the user.", "error");
+                }
+            } catch (error) {
+                Swal.fire("Error!", "Something went wrong.", "error", error);
+            }
         }
     };
 
@@ -58,7 +85,7 @@ const AllUsers = () => {
                                         <td className={`py-2 px-4 capitalize ${user.role === 'admin' ? 'text-green-600' : user.role === 'vendor' ? 'text-yellow-600' : 'text-gray-700'}`}>
                                             {user.role}
                                         </td>
-                                        <td className="py-2 px-4">
+                                        <td className="py-2 px-4 flex gap-2 items-center">
                                             <select
                                                 className="border rounded px-2 py-1 bg-white focus:outline-none focus:ring focus:border-blue-400"
                                                 value={user.role}
@@ -68,6 +95,13 @@ const AllUsers = () => {
                                                 <option value="vendor">Vendor</option>
                                                 <option value="admin">Admin</option>
                                             </select>
+
+                                            <button
+                                                onClick={() => handleDeleteUser(user._id)}
+                                                className="text-red-600 hover:underline text-sm"
+                                            >
+                                                Delete
+                                            </button>
                                         </td>
                                     </tr>
                                 ))}
@@ -102,6 +136,12 @@ const AllUsers = () => {
                                     <option value="vendor">Vendor</option>
                                     <option value="admin">Admin</option>
                                 </select>
+                                <button
+                                    onClick={() => handleDeleteUser(user._id)}
+                                    className="text-red-600 text-sm underline mt-2"
+                                >
+                                    Delete
+                                </button>
                             </div>
                         ))}
                     </div>
