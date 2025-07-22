@@ -195,4 +195,5 @@ const AllAdvertisements = () => {
     );
 };
 
+
 export default AllAdvertisements;
