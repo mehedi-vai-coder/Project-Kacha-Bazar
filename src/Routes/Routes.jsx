@@ -29,6 +29,9 @@ import AllOrders from "../Pages/Dashboard/Admin/AllOrders";
 import UserDashboardHome from "../Pages/Dashboard/User/UserDashboardHome";
 import AdminDashboardHome from "../Pages/Dashboard/Admin/AdminDashboardHome";
 import VendorDashboardHome from "../Pages/Dashboard/Vendor/VendorDashboardHome";
+import Forbidden from "../Pages/Forbidden ";
+import AdminRoute from "./AdminRoute";
+import VendorRoute from "./VendorRoute";
 
 
 
@@ -70,6 +73,11 @@ export const router = createBrowserRouter([
                 path: "/contact",
                 element: <Contact></Contact>
             },
+            {
+                path: "forbidden",
+                element: <Forbidden></Forbidden>
+            }
+
         ]
     },
     {
@@ -108,7 +116,9 @@ export const router = createBrowserRouter([
         path: "/vendor",
         element: (
             <PrivateRoute>
-                <VendorDashboard />
+                <VendorRoute>
+                    <VendorDashboard />
+                </VendorRoute>
             </PrivateRoute>
         ),
         children: [
@@ -125,7 +135,9 @@ export const router = createBrowserRouter([
         path: "/admin",
         element: (
             <PrivateRoute>
-                <AdminDashboard />
+                <AdminRoute>
+                    <AdminDashboard />
+                </AdminRoute>
             </PrivateRoute>
         ),
         children: [

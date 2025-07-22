@@ -9,17 +9,15 @@ import {
     FaBullhorn,
     FaChartPie
 } from "react-icons/fa";
+import useAuth from "../../../Hooks/useAuth";
 
 const AdminDashboard = () => {
     const navigate = useNavigate();
+    const { logOut } = useAuth();
 
-    const handleLogout = () => {
-        // ✅ You can add Firebase signOut() or your custom logout logic here
-        // Example (if using Firebase):
-        // signOut(auth).then(() => navigate("/login"));
-
-        console.log("Logging out...");
-        navigate("/login");
+    const logout = () => {
+        logOut();
+        navigate('/');
     };
 
     return (
@@ -110,7 +108,7 @@ const AdminDashboard = () => {
                         Admin Dashboard
                     </h2>
                     <button
-                        onClick={handleLogout}
+                        onClick={logout}
                         className="text-sm text-red-500 border px-3 py-1 rounded-md hover:bg-red-50"
                     >
                         Logout
