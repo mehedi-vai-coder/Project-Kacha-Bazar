@@ -2,7 +2,7 @@ import axios from 'axios';
 import React from 'react';
 
 const axiosInstance = axios.create({
-    baseURL: `http://localhost:3000`
+    baseURL: `https://backend-indol-seven-28.vercel.app`
 })
 const useAxios = () => {
     return axiosInstance;

@@ -18,7 +18,7 @@ const AdminDashboardHome = () => {
                 const [userRes, productRes, orderRes, adsRes] = await Promise.all([
                     axiosSecure.get("/users"),
                     axiosSecure.get("/products"),
-                    axiosSecure.get("/all-orders"),
+                    axiosSecure.get("/orders"),
                     axiosSecure.get("/advertisements"),
                 ]);
 

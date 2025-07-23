@@ -14,7 +14,7 @@ const AdminAllOrders = () => {
 
     const fetchOrders = async () => {
         try {
-            const res = await axiosSecure.get("/all-orders");
+            const res = await axiosSecure.get("/orders");
             setOrders(res.data);
         } catch (err) {
             console.error("Failed to fetch all orders:", err);

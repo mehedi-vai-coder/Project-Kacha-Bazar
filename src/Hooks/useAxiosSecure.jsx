@@ -5,7 +5,7 @@ import useAuth from "./useAuth";
 import { getIdToken } from "firebase/auth";
 
 const axiosSecure = axios.create({
-    baseURL: `http://localhost:3000`, // or your production URL
+    baseURL: `https://backend-indol-seven-28.vercel.app`,
 });
 
 const useAxiosSecure = () => {
