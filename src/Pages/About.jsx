@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const About = () => {
     return (
-        <section className="bg-white dark:bg-gray-950 py-16 px-6 md:px-10">
+        <section className="bg-white py-16 px-6 md:px-10">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10 lg:mt-20 mt-20">
 
                 {/* Left: Image */}
@@ -30,11 +30,11 @@ const About = () => {
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white">
                         About Our Project
                     </h2>
-                    <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed">
+                    <p className="text-black  text-lg leading-relaxed">
                         Welcome to <span className="font-semibold text-indigo-600 dark:text-indigo-400">Kacha Bazar</span> – your daily local market price tracker.
                         We built this app to make fresh market pricing transparent, real-time, and user-friendly for both vendors and buyers. Our goal is to empower local markets with modern technology.
                     </p>
-                    <p className="text-gray-600 dark:text-gray-300">
+                    <p className="text-gray-600 ">
                         From role-based dashboards to live price tracking, we make sure your market experience is simple and smart. Whether you're a vendor, a customer, or an admin — you’ll find all the features built just for your needs.
                     </p>
                     <div>
